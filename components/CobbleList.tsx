@@ -77,7 +77,7 @@ export default function CobbleList({ cobbles }: CobbleListProps) {
                 >
 
                   <motion.div
-                    className="flex wrap flex-col justify-between items-start rounded-2xl py-2 px-4 m-1.5 w-full shadow-medium absolute bottom-0 z-10 bg-gradient-to-r from-primary-100 to-black backdrop-blur-sm"
+                    className="flex wrap flex-col justify-between items-start rounded-2xl py-2 px-4 m-1.5 w-full shadow-medium absolute bottom-0 z-10 bg-linear-to-r from-primary-100 to-black backdrop-blur-sm"
                     style={{
                       width: 'calc(100% - 12px)',
                     }}
@@ -93,7 +93,7 @@ export default function CobbleList({ cobbles }: CobbleListProps) {
 
                       <>
                         <div className='flex w-full justify-between items-start pb-3'>
-                          <h4 className="text-white/50 drop-shadow-sm mr-1">{cobble.title}</h4>
+                          <h4 className="text-white/50 drop-shadow-xs mr-1">{cobble.title}</h4>
                           <Chip
                             classNames={{
                               content: " text-tiny text-white/60",
@@ -128,7 +128,7 @@ export default function CobbleList({ cobbles }: CobbleListProps) {
                       </> :
 
                       <Link href={'/editor/' + cobble._id} className='flex w-full justify-between items-start'>
-                        <h4 className="text-white/50 drop-shadow-sm mr-1">{cobble.title}</h4>
+                        <h4 className="text-white/50 drop-shadow-xs mr-1">{cobble.title}</h4>
                         <Chip
                           classNames={{
                             content: " text-tiny text-white/60",

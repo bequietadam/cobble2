@@ -25,7 +25,7 @@ export default function Layout({
         </head>
         <body className={inter.className + ' ' + 'h-full'}>
           <div className="w-full flex flex-col">
-            <div className="h-1 w-full bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500"></div>
+            <div className="h-1 w-full bg-linear-to-r from-pink-500 via-red-500 to-yellow-500"></div>
             {/* <Providers> */}
             <Navigation />
             <div className="p-4 grow flex flex-col">

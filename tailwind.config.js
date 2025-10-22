@@ -1,3 +1,4 @@
+/* eslint-env node */
 import {heroui} from "@heroui/react";
 
 /** @type {import('tailwindcss').Config} */

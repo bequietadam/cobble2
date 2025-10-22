@@ -47,7 +47,7 @@ const TitleCursor = ({
 
                 return (
                     <motion.h1
-                        className="absolute text-7xl opacity-95 bg-gradient-to-r from-primary-300 to-primary-400 bg-clip-text text-transparent"
+                        className="absolute text-7xl opacity-95 bg-linear-to-r from-primary-300 to-primary-400 bg-clip-text text-transparent"
                         key={e + i}
                         style={{
                             opacity: opacity,
