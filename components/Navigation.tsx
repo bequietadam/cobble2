@@ -1,6 +1,6 @@
 "use client"
 import { UserButton, useUser } from '@clerk/nextjs';
-import { Link, Navbar, NavbarContent, NavbarItem } from '@nextui-org/react';
+import { Link, Navbar, NavbarContent, NavbarItem } from "@heroui/react";
 import TransitionLink from './TransitionLink';
 
 

@@ -1,5 +1,5 @@
 "use client"
-import { Button, Card, CardFooter, Chip } from '@nextui-org/react';
+import { Button, Card, CardFooter, Chip } from "@heroui/react";
 import React from 'react';
 import SandPreview from './SandPreview';
 import { CobbleServer } from './SandEditorLoaded';

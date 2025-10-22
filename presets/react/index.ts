@@ -1,18 +1,18 @@
-const indexhtml = require('!!raw-loader!./files/public/index.html');
+// const indexhtml = require('./files/public/index.html');
 
-console.log('raw html', indexhtml)
+// console.log('raw html', indexhtml)
 
-const files = {
-  '/public/index.html': {
-    code: indexhtml
-  }
-}
+// const files = {
+//   '/public/index.html': {
+//     // code: indexhtml
+//   }
+// }
 
-const react = {
-  template: "react",
-  dependencies: {},
-  externalResources: ["https://cdn.tailwindcss.com"],
-  files: files,
-}
+// const react = {
+//   template: "react",
+//   dependencies: {},
+//   externalResources: ["https://cdn.tailwindcss.com"],
+//   files: files,
+// }
 
-export default react;
+// export default react;

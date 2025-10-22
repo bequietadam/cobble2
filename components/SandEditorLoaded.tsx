@@ -4,7 +4,7 @@ import { Sandpack, SandpackCodeEditor, SandpackConsole, SandpackFileExplorer, Sa
 import { nightOwl } from '@codesandbox/sandpack-themes';
 import presets from '@constants/presets';
 import PresetDropdown, { Preset } from '@components/PresetDropdown';
-import { Button, Input } from '@nextui-org/react';
+import { Button, Input } from "@heroui/react";
 import { AnimatePresence, Variants, motion } from 'framer-motion';
 import useWindowSize from '@hooks/useWindowSize';
 import { useUser } from '@clerk/nextjs';

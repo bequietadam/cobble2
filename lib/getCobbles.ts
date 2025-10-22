@@ -1,4 +1,4 @@
-"use sever"
+"use server"
 import clientPromise from "./mongodb";
 
 

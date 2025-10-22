@@ -1,11 +1,11 @@
 'use client'
 
-import { NextUIProvider } from '@nextui-org/react';
+import { HeroUIProvider } from "@heroui/react";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <NextUIProvider className="h-full w-full flex">
+    <HeroUIProvider className="h-full w-full flex">
         {children}
-    </NextUIProvider>
+    </HeroUIProvider>
   )
 }
