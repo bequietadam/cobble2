@@ -5,6 +5,10 @@ import { Inter } from 'next/font/google';
 import { Analytics } from "@vercel/analytics/react";
 import { Providers } from './providers';
 
+import react from '../presets/react';
+
+console.log('here: ', react)
+
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
