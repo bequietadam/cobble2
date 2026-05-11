@@ -10,6 +10,7 @@ type Presets = {
   }
 }
 
+import react from '../presets/react/index'
 
 
 const presets: Presets = {
