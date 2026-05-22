@@ -1,19 +1,14 @@
 {
   "compilerOptions": {
-    "target": "es5",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
-    "forceConsistentCasingInFileNames": true,
     "noEmit": true,
     "esModuleInterop": true,
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "react-jsx",
@@ -22,14 +17,12 @@
       {
         "name": "next"
       },
-      {
-        "name": "typescript-plugin-css-modules"
-      }
+      // {
+      //   "name": "typescript-plugin-css-modules"
+      // }
     ],
     "paths": {
-      "@*": [
-        "./*"
-      ]
+      "@*": ["./*"]
     }
   },
   "include": [
@@ -37,15 +30,8 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "pages/api/getCobbles.js",
-    "pages/api/getCobble.js",
-    "pages/api/editCobble.js",
-    "pages/api/deleteCobble.js",
-    "pages/api/addCobble.js",
-    "pages/api/addCobble.js",
-    ".next/dev/types/**/*.ts"
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
   ],
-  "exclude": [
-    "node_modules"
-  ]
+  "exclude": ["node_modules"]
 }

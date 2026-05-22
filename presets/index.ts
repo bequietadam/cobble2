@@ -19,3 +19,5 @@ const presets: Presets = {
   "react": react,
   "react-ts": reactTs
 }
+
+export default presets;

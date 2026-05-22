@@ -1,9 +1,8 @@
 "use client"
 import { Button, Card, CardFooter, Chip } from "@heroui/react";
-import React from 'react';
 import SandPreview from './SandPreview';
 import { CobbleServer } from './SandEditorLoaded';
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 import Link from 'next/link';
 import { useUser } from '@clerk/nextjs';
 import deleteCobble from '@lib/deleteCobble';
@@ -35,7 +34,7 @@ export default function CobbleList({ cobbles }: CobbleListProps) {
   }
 
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     init: {
       opacity: 0,
     },

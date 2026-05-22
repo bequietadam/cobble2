@@ -1,5 +1,6 @@
-import { SandpackPredefinedTemplate } from '@codesandbox/sandpack-react/types';
+import { SandpackPredefinedTemplate } from '@node_modules/@codesandbox/sandpack-react/dist';
 import files from './presetFiles';
+import react from '../presets/react/index'
 
 type Presets = {
   [key: string]: {
@@ -9,8 +10,6 @@ type Presets = {
     files: {} | null;
   }
 }
-
-import react from '../presets/react/index'
 
 
 const presets: Presets = {

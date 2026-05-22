@@ -3,17 +3,18 @@ import { ClerkProvider } from '@clerk/nextjs';
 import { dark } from '@clerk/themes';
 import { Inter } from 'next/font/google';
 import { Analytics } from "@vercel/analytics/react";
-import { Providers } from './providers';
+import { Providers } from '../providers';
 
-import reactTs from '../presets/react-ts';
+import reactTs from '../../presets/react-ts';
+import { Metadata } from 'next';
 
 console.log('here: ', reactTs)
 
 const inter = Inter({ subsets: ['latin'] })
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Cobbles',
-  description: 'Code Editor / Portfolio, built with NextJS 13 (app directory)',
+  description: 'Code Editor',
 }
 
 export default function RootLayout({

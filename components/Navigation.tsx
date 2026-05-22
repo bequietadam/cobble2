@@ -28,7 +28,7 @@ export default function Navigation() {
         </NavbarItem>
       </NavbarContent>
       <NavbarContent justify="end">
-        {!!isLoaded && !!user && <UserButton afterSignOutUrl='/' />}
+        {!!isLoaded && !!user && <UserButton />}
         <p className="hidden xs:block font-bold text-slate-300 pt-1">COBBLES</p>
       </NavbarContent>
     </Navbar>
