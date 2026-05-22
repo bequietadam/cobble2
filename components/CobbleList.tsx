@@ -1,5 +1,5 @@
 "use client"
-import { Button, Card, CardFooter, Chip } from "@heroui/react";
+import { Button, Card, Chip } from "@heroui/react";
 import SandPreview from './SandPreview';
 import { CobbleServer } from './SandEditorLoaded';
 import { motion, Variants } from 'framer-motion';
