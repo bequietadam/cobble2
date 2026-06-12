@@ -44,6 +44,44 @@ body {
   transition: transform .12s ease-out;
 }
 
+button {
+  border-radius: 50%;
+  padding: 1rem;
+  box-shadow: 2px 1px 1px #00d;
+}
+
+button:hover {
+  box-shadow: 5px 5px 5px #00d;
+}
+
+button.default {
+  background: #333
+}
+
+button.primary {
+  background: #00f
+}
+
+button.danger {
+  background: #804;
+  /* box-shadow: 2px 1px 1px #602; */
+}
+button.danger:hover {
+  box-shadow: 5px 5px 5px #602
+}
+
+.chip {
+  padding: 0.5rem;
+  background: #008;
+  border: 2px solid #00d;
+  color: rgba(255, 255, 255, .6);
+  font-size: 0.75rem;
+  border-radius: 50%;
+  margin: 4px 0px;
+  text-align: center;
+  line-height: 0.5rem;
+}
+
 
 .alert-error {
   /* width: 100%; */
