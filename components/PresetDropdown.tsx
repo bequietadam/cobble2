@@ -1,30 +1,28 @@
 import React from 'react';
-import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, Button } from "@heroui/react";
 import presets from '@constants/presets';
+import { Dropdown } from './ui';
+import { Option } from './ui/Dropdown';
 
 
 export type Presets = typeof presets;
 
 export type Preset = keyof Presets;
 
-type Option = {
-  id: number;
-  name: Preset;
-}
+
 
 type PresetDropdownProps = {
   className?: string;
-  onSelect?: (newValue: unknown) => void;
+  onSelect?: (option: Option) => void;
   selected?: Preset
 }
 
 
-const PresetDropdown = ({ className, onSelect, selected }: PresetDropdownProps) => {
+const PresetDropdown = ({ className, onSelect = () => null, selected }: PresetDropdownProps) => {
   const presetList = Object.keys(presets) as Preset[];
 
 
   const options = presetList.map((presetName, id) => {
-    const newOption: Option = { id: id, name: presetName };
+    const newOption = { id: id, name: presetName };
 
     return newOption
   })
@@ -33,7 +31,7 @@ const PresetDropdown = ({ className, onSelect, selected }: PresetDropdownProps) 
 
   return (
     <div className={className}>
-      <Dropdown>
+      {/* <Dropdown>
         <DropdownTrigger>
           <Button
             className="opacity-65"
@@ -53,7 +51,8 @@ const PresetDropdown = ({ className, onSelect, selected }: PresetDropdownProps) 
             </DropdownItem>
           )}
         </DropdownMenu>
-      </Dropdown>
+      </Dropdown> */}
+      <Dropdown title="presets" options={options} onOptionSelect={onSelect}/>
     </div>
   )
 };

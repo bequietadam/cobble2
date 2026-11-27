@@ -10,6 +10,7 @@
   color utility to any element that depends on these defaults.
 */
 @layer base {
+
   *,
   ::after,
   ::before,
@@ -42,10 +43,17 @@ body {
 .hero h1 {
   font-weight: 900;
   transition: transform .12s ease-out;
+  color: #55f;
+  text-shadow: 0px 0px 3px rgba(f, f, f, .2);
+}
+
+a:hover {
+  opacity: .66;
+  transition: ease-in-out .25s
 }
 
 button {
-  border-radius: 50%;
+  border-radius: 0.2rem;
   padding: 1rem;
   box-shadow: 2px 1px 1px #00d;
 }
@@ -66,6 +74,7 @@ button.danger {
   background: #804;
   /* box-shadow: 2px 1px 1px #602; */
 }
+
 button.danger:hover {
   box-shadow: 5px 5px 5px #602
 }
@@ -82,6 +91,25 @@ button.danger:hover {
   line-height: 0.5rem;
 }
 
+.input {
+  display: flex;
+  width: 250px;
+  background: darkolivegreen;
+  border-bottom: 2px solid #ddd;
+  padding: 0 2px;
+}
+
+.input input {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border: none;
+}
+
+.input .end-content {
+  width: 75px;
+  background: blue;
+}
 
 .alert-error {
   /* width: 100%; */
@@ -90,6 +118,7 @@ button.danger:hover {
   top: 63px;
   left: 34px;
 }
+
 .alert-success {
   /* width: 100%; */
   color: teal;
@@ -103,6 +132,7 @@ button.danger:hover {
   transition-timing-function: ease-in-out;
   transition-duration: 250ms;
 }
+
 .page-transition {
   opacity: 0;
   filter: blur(12px);

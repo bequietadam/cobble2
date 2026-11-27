@@ -37,7 +37,7 @@ const TitleCursor = ({
 
 
     return (
-        <div ref={ref} className="hero m-auto h-28 w-96 flex justify-center items-center relative">
+        <div ref={ref} className="hero m-auto h-28 w-96 opacity-90 flex justify-center items-center relative">
             {titleArray.map((e, i) => {
                 const c = {
                     newX: !!state.elementX ? state.elementX * -0.1 : 16,
@@ -47,7 +47,7 @@ const TitleCursor = ({
 
                 return (
                     <motion.h1
-                        className="absolute text-7xl opacity-95 bg-linear-to-r from-primary-300 to-primary-400 bg-clip-text text-transparent"
+                        className="absolute text-7xl bg-linear-to-r from-blue-300 to-blue-400 bg-clip-text"
                         key={e + i}
                         style={{
                             opacity: opacity,

@@ -3,7 +3,6 @@ import { ClerkProvider } from '@clerk/nextjs';
 import { dark } from '@clerk/themes';
 import { Inter } from 'next/font/google';
 import { Analytics } from "@vercel/analytics/react";
-import { Providers } from '../providers';
 
 import reactTs from '../../presets/react-ts';
 import { Metadata } from 'next';
@@ -28,9 +27,7 @@ export default function RootLayout({
         <head>
         </head>
         <body className={inter.className + ' ' + 'h-full'}>
-          <Providers>
             {children}
-          </Providers>
           <Analytics />
         </body>
       </html>

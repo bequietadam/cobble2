@@ -1,5 +1,5 @@
 "use client"
-import { Button, Card, Chip } from "@heroui/react";
+import { Button, Card, Chip } from "@components/ui";
 import SandPreview from './SandPreview';
 import { CobbleServer } from './SandEditorLoaded';
 import { motion, Variants } from 'framer-motion';
@@ -69,10 +69,7 @@ export default function CobbleList({ cobbles }: CobbleListProps) {
                 className="w-full"
               >
                 <Card
-                  className="w-full cursor-default"
-
                   isFooterBlurred={true}
-                  radius="lg"
                 >
 
                   <motion.div
@@ -93,14 +90,7 @@ export default function CobbleList({ cobbles }: CobbleListProps) {
                       <>
                         <div className='flex w-full justify-between items-start pb-3'>
                           <h4 className="text-white/50 drop-shadow-xs mr-1">{cobble.title}</h4>
-                          <Chip
-                            classNames={{
-                              content: " text-tiny text-white/60",
-                            }}
-                            radius="full"
-                            size="sm"
-                            variant="flat"
-                          >
+                          <Chip>
                             {cobble.preset}
                           </Chip>
                         </div>
@@ -108,9 +98,6 @@ export default function CobbleList({ cobbles }: CobbleListProps) {
                           className="px-4 w-full mt-auto"
                           color="danger"
                           onClick={() => onClickDeleteCobble(cobble._id)}
-                          radius="full"
-                          variant="ghost"
-                          size="sm"
                         >delete</Button>
                         <Link
                           className="w-full mt-3"
@@ -119,23 +106,13 @@ export default function CobbleList({ cobbles }: CobbleListProps) {
                           <Button
                             className="px-4 w-full"
                             color="primary"
-                            radius="full"
-                            variant="ghost"
-                            size="sm"
                           >open</Button>
                         </Link>
                       </> :
 
                       <Link href={'/editor/' + cobble._id} className='flex w-full justify-between items-start'>
                         <h4 className="text-white/50 drop-shadow-xs mr-1">{cobble.title}</h4>
-                        <Chip
-                          classNames={{
-                            content: " text-tiny text-white/60",
-                          }}
-                          radius="full"
-                          size="sm"
-                          variant="flat"
-                        >
+                        <Chip>
                           {cobble.preset}
                         </Chip>
                       </Link>

@@ -1,5 +1,4 @@
 /* eslint-env node */
-import {heroui} from "@heroui/react";
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -7,7 +6,6 @@ module.exports = {
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
-    "./node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     screens: {
@@ -26,7 +24,5 @@ module.exports = {
     },
   },
   darkMode: "class",
-  plugins: [heroui({
-    prefix: 'cobbles'
-  })],
+  plugins: [],
 }

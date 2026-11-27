@@ -4,7 +4,6 @@ import { SandpackCodeEditor, SandpackConsole, SandpackFile, SandpackFileExplorer
 import { nightOwl } from '@codesandbox/sandpack-themes';
 import presets from '@constants/presets';
 import PresetDropdown, { Preset } from '@components/PresetDropdown';
-import { Button, Input } from "@heroui/react";
 import { AnimatePresence, Variants, motion } from 'motion/react';
 import useWindowSize from '@hooks/useWindowSize';
 import { useUser } from '@clerk/nextjs';
@@ -12,6 +11,7 @@ import AlertMessage from './AlertMessage';
 import ResizablePanel from './ResizablePanel';
 import useDocumentClientSize from '@hooks/useDocumentClientSize';
 import Loader from './Loader';
+import { Button, Input } from './ui';
 
 
 type SandLayoutProps = {
@@ -148,20 +148,14 @@ const SandLayout = ({ onChangePreset, preset }: SandLayoutProps) => {
         <div className="flex flex-wrap">
           <div className="flex w-full shrink md:pr-6 md:w-56 md:grow md:max-w-xs items-center">
             <Input
-              color="primary"
-              radius="full"
-              size="md"
               value={title}
               placeholder="new cobble"
-              onValueChange={(title: string) => setTitle(title)}
+              onChange={(title: string) => setTitle(title)}
               endContent={
                 <Button
                   className="px-4"
                   color="primary"
                   onClick={saveCobble}
-                  radius="full"
-                  variant="flat"
-                  size="sm"
                   disabled={saved}
                 >{!!saved ? <span><Loader />{` `}</span> : 'save cobble'}</Button>
               }
@@ -177,14 +171,9 @@ const SandLayout = ({ onChangePreset, preset }: SandLayoutProps) => {
                   key="text-editor"
                 >
                   <Input
-                    className="text-default-500"
-                    color="default"
-                    radius="full"
-                    size="sm"
                     value={newFileName}
                     placeholder="newFileName.txt"
-                    onValueChange={(newName: string) => setNewFileName(newName)}
-                    variant="bordered"
+                    onChange={(newValue: string) => setNewFileName(newValue)}
                     disabled={!showNewFileInput}
                   />
                 </motion.div>
@@ -198,9 +187,6 @@ const SandLayout = ({ onChangePreset, preset }: SandLayoutProps) => {
                     className="px-6 opacity-90"
                     color="danger"
                     onClick={() => deleteActiveFile()}
-                    radius="full"
-                    variant="ghost"
-                    size="sm"
                   >delete active file</Button>
                 </motion.div>
               </AnimatePresence>
@@ -209,9 +195,6 @@ const SandLayout = ({ onChangePreset, preset }: SandLayoutProps) => {
               className="ml-0 xs:ml-3 mt-3 xs:mt-0 px-6 w-32"
               color="default"
               onClick={showNewFileInput ? saveNewFile : addNewFile}
-              radius="full"
-              variant="ghost"
-              size="sm"
             >{showNewFileInput ? 'save new file' : 'add new file'}</Button>
             <PresetDropdown
               className="ml-auto  sm:ml-6 mt-3 sm:mt-0 w-28 flex flex-col w-auto xs:w-full sm:w-28 items-end sm:items-stretch"
