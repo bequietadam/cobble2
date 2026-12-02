@@ -34,16 +34,6 @@
 /* no light mode for now */
 :root {
   --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 0, 0, 0;
-  --background-end-rgb: 0, 0, 0;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
 }
 
 body {
@@ -52,10 +42,9 @@ body {
 }
 
 .hero h1 {
-  font-weight: 900;
-  transition: transform .12s ease-out;
-  color: #55f;
-  text-shadow: 0px 0px 3px rgba(f, f, f, .2);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
 }
 
 a:hover {
@@ -91,21 +80,21 @@ button.danger:hover {
 }
 
 .chip {
-  padding: 0.5rem;
-  background: #008;
-  border: 2px solid #00d;
-  color: rgba(255, 255, 255, .6);
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  background: #333;
+  border: 1px solid #444;
+  border-radius: 9999px;
+  color: rgba(255, 255, 255, 0.7);
   font-size: 0.75rem;
-  border-radius: 50%;
-  margin: 4px 0px;
-  text-align: center;
-  line-height: 0.5rem;
+  line-height: 1.25rem;
 }
 
 .input {
   display: flex;
   width: 250px;
-  background: darkolivegreen;
+  background: #333;
   border-bottom: 2px solid #ddd;
   padding: 0 2px;
 }
@@ -118,8 +107,9 @@ button.danger:hover {
 }
 
 .input .end-content {
-  width: 75px;
-  background: blue;
+  display: flex;
+  align-items: center;
+  padding-left: 0.5rem;
 }
 
 .alert-error {
@@ -138,7 +128,7 @@ button.danger:hover {
   left: 34px;
 }
 
-.container {
+#container {
   transition-property: opacity, filter;
   transition-timing-function: ease-in-out;
   transition-duration: 250ms;
@@ -147,5 +137,4 @@ button.danger:hover {
 .page-transition {
   opacity: 0;
   filter: blur(12px);
-  transition-duration: 250ms;
 }
