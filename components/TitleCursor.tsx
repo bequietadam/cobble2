@@ -1,6 +1,6 @@
 "use client"
 import useMouse from '@hooks/useMouse';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { useLayoutEffect, useState } from 'react';
 
 
