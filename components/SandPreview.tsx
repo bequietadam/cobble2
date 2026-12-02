@@ -7,26 +7,58 @@ import presets from '@constants/presets';
 
 type SandPreviewProps = {
   cobble: CobbleServer;
-  disabled: boolean;
+  embed?: boolean;
 }
 
-export default function SandPreview({ cobble, disabled }: SandPreviewProps) {
+export default function SandPreview({ cobble, embed }: SandPreviewProps) {
+  const preset = presets[cobble.preset] ?? presets.react;
 
+  if (embed) {
+    return (
+      <div className="h-full w-full">
+        <SandpackProvider
+          customSetup={{
+            dependencies: preset.dependencies,
+          }}
+          files={cobble.files as SandpackFiles}
+          theme="dark"
+          template={preset.template}
+          options={{
+            externalResources: preset.externalResources,
+          }}
+          style={{
+            height: '100%',
+          }}
+        >
+          <SandpackLayout
+            style={{
+              border: 'none',
+            }}
+          >
+            <SandpackPreview
+              showRefreshButton={true}
+              showOpenInCodeSandbox={false}
+              showRestartButton={false}
+            />
+          </SandpackLayout>
+        </SandpackProvider>
+      </div>
+    )
+  }
 
   return (
     <>
       <SandpackProvider
         customSetup={{
-          dependencies: presets[cobble.preset].dependencies,
+          dependencies: preset.dependencies,
         }}
         files={cobble.files as SandpackFiles}
         theme="dark"
-        template={presets[cobble.preset].template}
+        template={preset.template}
         options={{
-          externalResources: presets[cobble.preset].externalResources,
+          externalResources: preset.externalResources,
           // visibleFiles: ["/App.js", "/Button.js"],
           // activeFile: cobble.activeFile,
-
         }}
       >
         <SandpackLayout
@@ -41,8 +73,6 @@ export default function SandPreview({ cobble, disabled }: SandPreviewProps) {
             showOpenInCodeSandbox={false}
           />
         </SandpackLayout>
-        {/* <div className="absolute w-full h-full top-0 rounded-2xl border-3 border-white z-1" >
-        </div> */}
       </SandpackProvider>
     </>
   )

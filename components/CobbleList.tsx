@@ -103,7 +103,6 @@ export default function CobbleList({ cobbles }: CobbleListProps) {
 
                   <SandPreview
                     cobble={cobble}
-                    disabled={true}
                   />
 
                 </Card>
