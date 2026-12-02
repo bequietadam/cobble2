@@ -2,8 +2,6 @@ import './globals.css'
 import { Inter } from 'next/font/google';
 import { Analytics } from "@vercel/analytics/react";
 
-import reactTs from '../../presets/react-ts';
-
 
 const inter = Inter({ subsets: ['latin'] })
 

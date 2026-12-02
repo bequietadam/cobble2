@@ -4,10 +4,7 @@ import { dark } from '@clerk/themes';
 import { Inter } from 'next/font/google';
 import { Analytics } from "@vercel/analytics/react";
 
-import reactTs from '../../presets/react-ts';
 import { Metadata } from 'next';
-
-console.log('here: ', reactTs)
 
 const inter = Inter({ subsets: ['latin'] })
 
