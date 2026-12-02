@@ -1,6 +1,6 @@
 import { Preset } from '@presets'
-import apptsx from './files/App.p'
-import indextsx from './files/index.p'
+import apptsx from './files/App.p.tsx'
+import indextsx from './files/index.p.tsx'
 import packagejson from './files/package.p.json'
 import indexhtml from './files/public/index.p.html'
 import stylescss from './files/styles.pcss'
