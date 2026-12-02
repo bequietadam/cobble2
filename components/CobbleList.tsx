@@ -2,7 +2,7 @@
 import { Button, Card, Chip } from "@components/ui";
 import SandPreview from './SandPreview';
 import { CobbleServer } from './SandEditorLoaded';
-import { motion, Variants } from 'framer-motion';
+import { motion, Variants } from 'motion/react';
 import Link from 'next/link';
 import { useUser } from '@clerk/nextjs';
 import deleteCobble from '@lib/deleteCobble';
