@@ -1,12 +1,12 @@
-
 type Props = {
-  children: React.ReactNode;
+  children?: React.ReactNode;
+  className?: string;
 }
 
-const Chip = ({children}: Props) => {
+const Chip = ({ children, className = '' }: Props) => {
 
   return (
-    <div className="chip">
+    <div className={'chip ' + className}>
       {children}
     </div>
   )

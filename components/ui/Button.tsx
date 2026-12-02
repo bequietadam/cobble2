@@ -1,13 +1,12 @@
-
 type Props = {
-  children: React.ReactNode;
-  className: string;
-  color: 'primary' | 'secondary' | 'danger' | 'default',
+  children?: React.ReactNode;
+  className?: string;
+  color?: 'primary' | 'default' | 'danger';
   disabled?: boolean;
   onClick?: () => void;
 }
 
-const Button = ({ children, className, color = 'default', disabled, onClick }: Props) => {
+const Button = ({ children, className = '', color = 'default', disabled, onClick }: Props) => {
 
   return (
     <button

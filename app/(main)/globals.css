@@ -79,6 +79,24 @@ button.danger:hover {
   box-shadow: 5px 5px 5px #602
 }
 
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 2px solid #00d;
+  outline-offset: 2px;
+}
+
+button:disabled,
+button:disabled:hover,
+button:disabled:active {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
 .chip {
   display: inline-flex;
   align-items: center;
