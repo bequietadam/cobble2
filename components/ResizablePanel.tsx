@@ -1,6 +1,6 @@
 "use client"
 import useDocumentClientSize from "@hooks/useDocumentClientSize";
-import { PanInfo, motion, useDragControls, useMotionValue } from "framer-motion";
+import { PanInfo, motion, useDragControls, useMotionValue } from "motion/react";
 import React, { useEffect, useState } from 'react';
 
 
