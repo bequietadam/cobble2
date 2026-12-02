@@ -1,5 +1,16 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --breakpoint-xs: 420px;
+  --breakpoint-sm: 540px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --radius-2xl: 14px;
+  --blur-sm: 3px;
+}
+
 
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
