@@ -5,6 +5,7 @@ const isPublicRoute = createRouteMatcher([
     '/cairn',
     '/editor',
     '/editor/:id',
+    '/embed/:id',
   ])
   
 export default clerkMiddleware(async (auth, req) => {
