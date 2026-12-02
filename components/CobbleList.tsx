@@ -12,20 +12,6 @@ type CobbleListProps = {
 }
 
 
-const cardVariants = {
-  init: {
-    opacity: 0,
-    y: -100,
-  },
-  anim: (id: number) => ({
-    y: 0,
-    opacity: 1,
-    transition: {
-      delay: id / 10,
-    }
-  })
-}
-
 export default function CobbleList({ cobbles }: CobbleListProps) {
   const { user, isLoaded } = useUser();
 
@@ -63,17 +49,12 @@ export default function CobbleList({ cobbles }: CobbleListProps) {
               <motion.div
                 custom={id}
                 key={id + cobble.title}
-                // initial="init"
-                // animate="anim"
-                // variants={cardVariants}
                 className="w-full"
               >
-                <Card
-                  isFooterBlurred={true}
-                >
+                <Card>
 
                   <motion.div
-                    className="flex wrap flex-col justify-between items-start rounded-2xl py-2 px-4 m-1.5 w-full shadow-medium absolute bottom-0 z-10 bg-linear-to-r from-primary-100 to-black backdrop-blur-sm"
+                    className="flex wrap flex-col justify-between items-start rounded-2xl py-2 px-4 m-1.5 w-full absolute bottom-0 z-10 bg-linear-to-r to-black backdrop-blur-sm"
                     style={{
                       width: 'calc(100% - 12px)',
                     }}

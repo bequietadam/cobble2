@@ -1,20 +1,15 @@
-
-
-
 const Card = ({
   children,
+  className = '',
 }: {
-  children: React.ReactNode
+  children?: React.ReactNode;
+  className?: string;
 }) => {
-
-
   return (
-    <div>
+    <div className={className}>
       {children}
     </div>
-  )
-
-}
-
+  );
+};
 
 export default Card;
