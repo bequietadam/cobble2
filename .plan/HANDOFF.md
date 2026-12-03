@@ -111,9 +111,13 @@ Migrate the `feat/update` branch (Next.js 16 + Sandpack + Clerk, HeroUI/NextUI r
 - `.plan/cobbles-context.md` §20 rewritten: §20.1 snapshot refreshed (28 commits ahead, HEAD `4e0d716`, diff vs main +2 090/−8 677, no build, tsc delta EMPTY — 5 presets residuals identical); §20.2 gained a Steps 2–19 table (all 18 commits + hashes); §20.3 gaps — 1–3, 7–14, 16, 17, 19 DONE with hashes; gap 4 PARTIAL (Step 5; old-registry chain unchanged); gaps 5/6 NOT done; gap 15 NOT done (embed globals.css, out of scope, broken by design); gap 18 NOT done (not-found wiring); gap 20 PENDING (owner); gap 21 partial (proxy wired, routes/.env.local untouched); §20.3.4 rewritten (no build, proxy activation unverified, Navigation.tsx:3 commented `@heroui/react` import retained as accepted baseline noise); §20.4/§20.5 refreshed; §20.6 manual visual checklist recorded PENDING/owner-only (8 items, NOT automated — owner must run them).
 - Docs-only; no commits (bridge file left untracked). PLAN step 21 Status → DONE.
 
+**Fix — editor/[id] not-found guard** — DONE 2026-12-02  (`adc9591`)
+- `app/(main)/editor/[id]/page.tsx`: `getCobble` result falsy (miss/missing id) → `notFound()` from `next/navigation` before the JSON round-trip/cast — renders the existing `app/(main)/not-found.tsx` for misses. One early-return guard; `CobbleServer` cast, render path and all other files untouched. (Embed `[id]` route remains unfixed — out of scope.)
+- Baseline tsc delta: EMPTY (5 known presets residuals identical).
+
 ## TODO (remaining)
 
-**None of the plan steps remains automated.** Step 22 (optional `.plan/` move) NOT started — owner hasn't confirmed. The owner-only manual visual checklist (§20.6, 8 items) is PENDING and requires `next dev` — it is NOT done and must not be marked done by any agent.
+**None of the plan steps remains automated.** Step 22 (optional `.plan/` move) NOT started — owner hasn't confirmed. Remaining known gap: the embed `[id]` not-found guard (gap 20.3.3-18) — the (main) editor `[id]` route is FIXED (`adc9591`); embed `[id]` remains NOT done (out of scope). The owner-only manual visual checklist (§20.6, 8 items) is PENDING and requires `next dev` — it is NOT done and must not be marked done by any agent.
 
 ## NEXT
 
@@ -121,4 +125,4 @@ Migrate the `feat/update` branch (Next.js 16 + Sandpack + Clerk, HeroUI/NextUI r
 
 ## BLOCKED
 
-None. All automated plan steps (1–21) are DONE on `feat/update` @ `4e0d716` — final gate: tsc delta EMPTY, greps clean, `git status` shows only untracked bridge files. Remaining is owner-only work: manual visual checklist (§20.6) + optional Step 22 (`.plan/` move, not started).
+None. All automated plan steps (1–21) plus the editor/[id] not-found fix are DONE on `feat/update` @ `adc9591` — final gate: tsc delta EMPTY, greps clean, `git status` shows only untracked bridge files. Remaining is owner-only work: manual visual checklist (§20.6) + optional Step 22 (`.plan/` move, not started).

@@ -3186,7 +3186,7 @@ gap 14: DONE (Step 7, `003e437` + Step 10, `d132867`).
 | 15 | `app/embed/layout.tsx:1` imports `./globals.css` — **no such file** (only `app/(main)/globals.css` exists) → build failure. Either copy the file in or import the `(main)` one | `app/embed/layout.tsx:1` |
 | 16 | `app/(main)/layout.tsx`: `import reactTs from '../../presets/react-ts'` (unused, L7) + `console.log('here: ', reactTs)` (L10) — leaks the raw preset file strings into server logs, and (as an RSC import) can ship the raw files alongside markup to the client. `app/embed/layout.tsx:5` has the same unused import | `app/(main)/layout.tsx:7-11`, `app/embed/layout.tsx:5` |
 | 17 | `proxyy.ts` is **not a Next convention** — Next 16 uses `proxy.ts` (root) or `middleware.ts`. `middleware.ts` was deleted in `253691f` and never renamed back → **no server-side Clerk protection at all** (`isPublicRoute`/`matcher` in `proxyy.ts` never run). The Clerk logic is correct — just needs the rename to `proxy.ts` and verification that `clerkMiddleware` actually engages | `proxyy.ts` |
-| 18 | `app/embed/[id]/page.tsx` — no not-found handling: `getCobble(params.id)` → `null` → `JSON.parse(JSON.stringify(null))` → `null` cast to `CobbleServer` → `SandPreview` reads `presets[null.preset]` → crash. Same bug class as `app/(main)/editor/[id]/page.tsx` (L13-17), which is still unfixed | `app/embed/[id]/page.tsx:12-25`, `app/(main)/editor/[id]/page.tsx:13-17` |
+| 18 | `app/embed/[id]/page.tsx` — no not-found handling: `getCobble(params.id)` → `null` → `JSON.parse(JSON.stringify(null))` → `null` cast to `CobbleServer` → `SandPreview` reads `presets[null.preset]` → crash. Same bug class as `app/(main)/editor/[id]/page.tsx` (L13-17), which is FIXED (`adc9591`, 2026-12-02: early `notFound()` guard before the JSON round-trip/cast) — the embed `[id]` route remains NOT done | `app/embed/[id]/page.tsx:12-25`, `app/(main)/editor/[id]/page.tsx:13-17` |
 | 19 | `tsconfig copy.json` — 51-line orphaned duplicate accidentally committed in `c1f44bf` → delete | `tsconfig copy.json` |
 | 20 | `app/embed/layout.tsx` renders no `ClerkProvider` / no `Navigation` — presumably intentional for a public embed page; needs owner confirmation | `app/embed/layout.tsx` |
 | 21 | `pages/api/` (all 5 routes) and `.env.local` (5 dead vars incl. NEXI typo, §18 row 13) untouched by the branch; the live `addCobble`/`editCobble` routes remain — and with the proxy unwired (gap 17) they are unprotected | `pages/api/` |
@@ -3195,7 +3195,7 @@ gap 14: DONE (Step 7, `003e437` + Step 10, `d132867`).
 **Status (2026-12-02, Steps 2–19):** — gap 15: NOT done (deliberately out of scope — embed
 `globals.css` is missing by design; baseline noise, not fixed) — gap 16: DONE (Step 5,
 `0242904`) — gap 17: DONE (Step 3, `5948c37`: `proxy.ts` renamed, `proxyy.ts` gone) — gap 18:
-NOT done — gap 19: DONE (Step 3, `5948c37`: `tsconfig copy.json` deleted) — gap 20: PENDING
+(main) editor `[id]` DONE (`adc9591`, 2026-12-02: `notFound()` guard before the JSON round-trip/cast); embed `[id]` NOT done (out of scope) — gap 19: DONE (Step 3, `5948c37`: `tsconfig copy.json` deleted) — gap 20: PENDING
 (owner decision — not done) — gap 21: NOT done for the routes/`.env.local` themselves (the
 proxy is now wired, so the unprotected-route concern is mitigated, but `pages/api/` and
 `.env.local` remain untouched, matching the branch's deliberate scoping).
@@ -3236,7 +3236,8 @@ proxy is now wired, so the unprotected-route concern is mitigated, but `pages/ap
   `presetFiles.ts` pipeline).
 - `constants/presets.ts:3` still contains the unused `import react from '../presets/react/index'`
   (and the two registries duplicate the `Preset` type in different shapes).
-- **No not-found wiring** for embed `[id]` or `(main)/editor/[id]` (gap 20.3.3-18).
+- **Not-found wiring** — `(main)/editor/[id]` FIXED (`adc9591`, 2026-12-02); embed `[id]`
+  remains NOT done (gap 20.3.3-18).
 - `pages/api/` (5 routes) and `.env.local` — untouched by the branch; the live
   `addCobble`/`editCobble` routes remain, now behind the wired `proxy.ts` but not otherwise
   hardened.
@@ -3267,7 +3268,8 @@ Status per phase (Steps 2–20, verified 2026-12-02):
    (`d132867`/`0666f08`/`e061b67`/`4e0d716`); `framer-motion` dropped, all components on
    `motion/react` (`46e2f1f`…`02d0b92`).
 4. **Embed fixes — PARTIAL**: proxy rename DONE (`5948c37`); `globals.css` import NOT
-   fixed (out of scope, broken by design); not-found wiring NOT done; embed
+   fixed (out of scope, broken by design); not-found wiring — `(main)/editor/[id]` DONE
+   (`adc9591`), embed `[id]` NOT done; embed
    Clerk/auth decision pending owner (§20.3.3-20).
 5. **Build + verify — NOT done**: no `next build`/`next dev` run; final gate is
    `tsc --noEmit` delta-empty (Step 20). Only then, if the owner wants it, the remaining
