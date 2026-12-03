@@ -5,7 +5,8 @@ import react from '../presets/react/index'
 type Presets = {
   [key: string]: {
     template: SandpackPredefinedTemplate;
-    dependencies: {};
+    dependencies: Record<string, string>;
+    devDependencies?: Record<string, string>;
     externalResources: string[];
     files: {} | null;
   }
@@ -15,13 +16,26 @@ type Presets = {
 const presets: Presets = {
   "react": {
     template: "react",
-    dependencies: {},
+    dependencies: {
+      "react": "^18.0.0",
+      "react-dom": "^18.0.0",
+      "react-scripts": "^5.0.0",
+    },
     externalResources: ["https://cdn.tailwindcss.com"],
     files: files['react'],
   },
   "react-ts": {
     template: "react-ts",
-    dependencies: {},
+    dependencies: {
+      "react": "^18.0.0",
+      "react-dom": "^18.0.0",
+      "react-scripts": "^4.0.0",
+    },
+    devDependencies: {
+      "@types/react": "^18.0.0",
+      "@types/react-dom": "^18.0.0",
+      "typescript": "^4.0.0",
+    },
     externalResources: ["https://cdn.tailwindcss.com"],
     files: files['react-ts'],
   },
@@ -40,38 +54,90 @@ const presets: Presets = {
   // },
   "styled-components": {
     template: "react",
-    dependencies: {},
+    dependencies: {
+      "react": "^18.0.0",
+      "react-dom": "^18.0.0",
+      "react-scripts": "^5.0.0",
+      "styled-components": "latest",
+    },
     externalResources: ["https://cdn.tailwindcss.com"],
     files: files['styled-components'],
   },
   "styled-components-ts": {
     template: "react-ts",
-    dependencies: {},
+    dependencies: {
+      "react": "^18.0.0",
+      "react-dom": "^18.0.0",
+      "react-scripts": "^4.0.0",
+      "styled-components": "latest",
+    },
+    devDependencies: {
+      "@types/react": "^18.0.0",
+      "@types/react-dom": "^18.0.0",
+      "typescript": "^4.0.0",
+    },
     externalResources: ["https://cdn.tailwindcss.com"],
     files: files['styled-components-ts'],
   },
   "framer-motion": {
     template: "react",
-    dependencies: {},
+    dependencies: {
+      "react": "^18.0.0",
+      "react-dom": "^18.0.0",
+      "react-scripts": "^5.0.0",
+      "framer-motion": "latest",
+      "styled-components": "latest",
+    },
     externalResources: ["https://cdn.tailwindcss.com"],
     files: files['framer-motion'],
   },
   "framer-motion-ts": {
     template: "react-ts",
     dependencies: {
+      "react": "^18.0.0",
+      "react-dom": "^18.0.0",
+      "react-scripts": "^4.0.0",
+      "framer-motion": "latest",
+      "styled-components": "latest",
+    },
+    devDependencies: {
+      "@types/react": "^18.0.0",
+      "@types/react-dom": "^18.0.0",
+      "typescript": "^4.0.0",
     },
     externalResources: ["https://cdn.tailwindcss.com"],
     files: files['framer-motion-ts'],
   },
   "@react-three": {
     template: "react",
-    dependencies: {},
+    dependencies: {
+      "react": "^18.0.0",
+      "react-dom": "^18.0.0",
+      "react-postprocessing": "1.4.0",
+      "react-scripts": "^5.0.0",
+      "@react-three/drei": "latest",
+      "@react-three/fiber": "latest",
+      "three": "latest",
+    },
     externalResources: ["https://cdn.tailwindcss.com"],
     files: files['@react-three'],
   },
   "@react-three-ts": {
     template: "react-ts",
-    dependencies: {},
+    dependencies: {
+      "react": "^18.0.0",
+      "react-dom": "^18.0.0",
+      "react-postprocessing": "1.4.0",
+      "react-scripts": "^4.0.0",
+      "@react-three/drei": "latest",
+      "@react-three/fiber": "latest",
+      "three": "latest",
+    },
+    devDependencies: {
+      "@types/react": "^18.0.0",
+      "@types/react-dom": "^18.0.0",
+      "typescript": "^4.0.0",
+    },
     externalResources: ["https://cdn.tailwindcss.com"],
     files: files['@react-three-ts'],
   },
@@ -85,6 +151,9 @@ const presets: Presets = {
   "typescript": {
     template: "vanilla-ts",
     dependencies: {},
+    devDependencies: {
+      "typescript": "^4.0.0",
+    },
     externalResources: [],
     files: files['typescript'],
   },
