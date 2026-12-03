@@ -21,20 +21,6 @@ root.render(
   </StrictMode>
 );`
   },
-  "/package.json": {
-    code:
-      `{
-  "dependencies": {
-  "react": "^18.0.0",
-  "react-dom": "^18.0.0",
-  "react-scripts": "^5.0.0"
-},
-"main": "/index.js",
-"devDependencies": {}
-}`,
-    // visible: false,
-    // readonly: true,
-  },
   "/public/index.html": {
     code:
       `<!DOCTYPE html>
@@ -93,22 +79,6 @@ root.render(
     <App />
   </StrictMode>
 );`
-  },
-  "/package.json": {
-    code:
-      `{
-  "dependencies": {
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "react-scripts": "^4.0.0"
-  },
-  "devDependencies": {
-    "@types/react": "^18.0.0",
-    "@types/react-dom": "^18.0.0",
-    "typescript": "^4.0.0"
-  },
-  "main": "/index.tsx"
-}`
   },
   "/public/index.html": {
     code:
@@ -966,19 +936,6 @@ root.render(
 </StrictMode>
 );`
   },
-  "/package.json": {
-    code:
-      `{
-  "dependencies": {
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "react-scripts": "^5.0.0",
-    "styled-components": "latest"
-  },
-  "main": "/index.js",
-  "devDependencies": {}
-}`
-  },
   "/public/index.html": {
     code:
       `<!DOCTYPE html>
@@ -1037,23 +994,6 @@ root.render(
     <App />
   </StrictMode>
 );`
-  },
-  "/package.json": {
-    code:
-      `{
-  "dependencies": {
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "react-scripts": "^4.0.0",
-    "styled-components": "latest"
-  },
-  "devDependencies": {
-    "@types/react": "^18.0.0",
-    "@types/react-dom": "^18.0.0",
-    "typescript": "^4.0.0"
-  },
-  "main": "/index.tsx"
-}`
   },
   "/public/index.html": {
     code:
@@ -1127,20 +1067,6 @@ root.render(
   </StrictMode>
 );`
   },
-  "/package.json": {
-    code:
-      `{
-  "dependencies": {
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "react-scripts": "^5.0.0",
-    "framer-motion": "latest",
-    "styled-components": "latest"
-  },
-  "main": "/index.js",
-  "devDependencies": {}
-}`
-  },
   "/public/index.html": {
     code:
       `<!DOCTYPE html>
@@ -1198,24 +1124,6 @@ root.render(
     <App />
   </StrictMode>
 );`
-  },
-  "/package.json": {
-    code:
-      `{
-  "dependencies": {
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "react-scripts": "^4.0.0",
-    "framer-motion": "latest",
-    "styled-components": "latest"
-  },
-  "devDependencies": {
-    "@types/react": "^18.0.0",
-    "@types/react-dom": "^18.0.0",
-    "typescript": "^4.0.0"
-  },
-  "main": "/index.tsx"
-}`
   },
   "/public/index.html": {
     code:
@@ -1294,22 +1202,6 @@ root.render(
   </StrictMode>
 );`
   },
-  "/package.json": {
-    code:
-      `{
-  "dependencies": {
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "react-postprocessing": "1.4.0",
-    "react-scripts": "^5.0.0",
-    "@react-three/drei": "latest",
-    "@react-three/fiber": "latest",
-    "three": "latest"
-  },
-  "main": "/inex.js",
-  "devDependencies": {}
-}`
-  },
   "/public/index.html": {
     code:
       `<!DOCTYPE html>
@@ -1368,26 +1260,6 @@ root.render(
     <App />
   </StrictMode>
 );`
-  },
-  "/package.json": {
-    code:
-      `{
-  "dependencies": {
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "react-postprocessing": "1.4.0",
-    "react-scripts": "^4.0.0",
-    "@react-three/drei": "latest",
-    "@react-three/fiber": "latest",
-    "three": "latest"
-  },
-  "devDependencies": {
-    "@types/react": "^18.0.0",
-    "@types/react-dom": "^18.0.0",
-    "typescript": "^4.0.0"
-  },
-  "main": "/index.tsx"
-}`
   },
   "/public/index.html": {
     code:
@@ -1513,14 +1385,6 @@ h1 {
   font-size: 1.5rem;
 }`
   },
-  "/package.json": {
-    code:
-      `{
-  "dependencies": {},
-  "main": "/index.html",
-  "devDependencies": {}
-}`
-  },
 
 }
 
@@ -1545,16 +1409,6 @@ const filesTypescript = {
     code:
       `import "./styles.css";
 document.getElementById("app").innerHTML = '<h1>Hello TypeScript world</h1>';`
-  },
-  "/package.json": {
-    code:
-      `{
-  "dependencies": {},
-  "devDependencies": {
-    "typescript": "^4.0.0"
-  },
-  "main": "/index.ts"
-}`
   },
   "/styles.css": {
     code:
@@ -1813,14 +1667,6 @@ const filesHtmlCssJs = {
     code:
       `import "./styles.css";
 document.getElementById("app").innerHTML = '<h1>Hello HTML, CSS & JS world</h1>';`
-  },
-  "/package.json": {
-    code:
-      `{
-  "dependencies": {},
-  "main": "/index.js",
-  "devDependencies": {}
-}`
   },
   "/styles.css": {
     code:
