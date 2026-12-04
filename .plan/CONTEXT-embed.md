@@ -83,3 +83,8 @@ UI migration (HeroUI → custom components, 21 steps, branch `feat/update` @ adc
 ## Step 4 decisions (2026-12-02)
 
 - `<SandPreview cobble={cobble} embed />` — boolean shorthand (not `embed={true}`): embed is the single boolean flag that selects the full-viewport/no-chrome mode; shorthand reads cleanest as a one-line call. Commit 5a4d4fb; tsc delta 0 (5 baseline presets errors).
+
+## Step 6 decisions (2026-12-04)
+
+- Root cause: Sandpack's stitches theme sets `.sp-layout > .sp-stack` layout height default to "300px" ($layout$height) while SandpackLayout's inline style only sets `border: 'none'`, so the stack child kept 300px. Fix: `height: '100%'` inline on `SandpackLayout` + `style={{ height: '100%' }}` on `SandpackPreview` (typed PreviewProps.style, forwarded to the stack div) — embed branch only.
+- html/body/wrapper chain already full-height (`h-full` on html/body + `<div className="h-full w-full">` + provider `style={{ height: '100%' }}`); iframe fills its container (height:100% class) but its 2000px max-height cap is intentionally kept; gallery path byte-identical.

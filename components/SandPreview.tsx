@@ -33,12 +33,14 @@ export default function SandPreview({ cobble, embed }: SandPreviewProps) {
           <SandpackLayout
             style={{
               border: 'none',
+              height: '100%',
             }}
           >
             <SandpackPreview
               showRefreshButton={true}
               showOpenInCodeSandbox={false}
               showRestartButton={false}
+              style={{ height: '100%' }}
             />
           </SandpackLayout>
         </SandpackProvider>
