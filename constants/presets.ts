@@ -7,6 +7,7 @@ type Presets = {
     template: SandpackPredefinedTemplate;
     dependencies: Record<string, string>;
     devDependencies?: Record<string, string>;
+    entry?: string;
     externalResources: string[];
     files: {} | null;
   }
@@ -16,6 +17,7 @@ type Presets = {
 const presets: Presets = {
   "react": {
     template: "react",
+    entry: "/index.js",
     dependencies: {
       "react": "^18.0.0",
       "react-dom": "^18.0.0",
@@ -26,6 +28,7 @@ const presets: Presets = {
   },
   "react-ts": {
     template: "react-ts",
+    entry: "/index.tsx",
     dependencies: {
       "react": "^18.0.0",
       "react-dom": "^18.0.0",
@@ -54,6 +57,7 @@ const presets: Presets = {
   // },
   "styled-components": {
     template: "react",
+    entry: "/index.js",
     dependencies: {
       "react": "^18.0.0",
       "react-dom": "^18.0.0",
@@ -65,6 +69,7 @@ const presets: Presets = {
   },
   "styled-components-ts": {
     template: "react-ts",
+    entry: "/index.tsx",
     dependencies: {
       "react": "^18.0.0",
       "react-dom": "^18.0.0",
@@ -81,6 +86,7 @@ const presets: Presets = {
   },
   "framer-motion": {
     template: "react",
+    entry: "/index.js",
     dependencies: {
       "react": "^18.0.0",
       "react-dom": "^18.0.0",
@@ -93,6 +99,7 @@ const presets: Presets = {
   },
   "framer-motion-ts": {
     template: "react-ts",
+    entry: "/index.tsx",
     dependencies: {
       "react": "^18.0.0",
       "react-dom": "^18.0.0",
@@ -110,6 +117,7 @@ const presets: Presets = {
   },
   "@react-three": {
     template: "react",
+    entry: "/index.js",
     dependencies: {
       "react": "^18.0.0",
       "react-dom": "^18.0.0",
@@ -124,6 +132,7 @@ const presets: Presets = {
   },
   "@react-three-ts": {
     template: "react-ts",
+    entry: "/index.tsx",
     dependencies: {
       "react": "^18.0.0",
       "react-dom": "^18.0.0",
