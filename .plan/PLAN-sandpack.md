@@ -138,40 +138,40 @@ Today the react-family uses `"react"`/`"react-ts"` (environment `create-react-ap
 - **Reads:** `constants/presets.ts`, `constants/presetFiles.ts` (only the `/package.json` code strings per preset).
 - **Writes:** `constants/presets.ts`.
 - **Acceptance:** `presets.ts` exports 11 active presets each with non-empty `dependencies` (and `devDependencies` for the `-ts` react-family presets). No `/package.json` code string remains in `presetFiles.ts` from this step (the file is only read, not edited yet).
-- **Status:** TODO
-- **Summary:** —
+- **Status:** DONE
+- **Summary:** All 11 active presets in presets.ts now carry real dependency maps (react ^18.0.0 / react-dom ^18.0.0 pinned, react-scripts as declared, styled-components/framer-motion/@react-three/*/three/react-postprocessing as declared); -ts react-family presets plus typescript carry devDependencies (@types/react, @types/react-dom, typescript ^4.0.0) exactly as declared; p5.js and html-css-js dependencies left as {}. tsc --noEmit shows only the 5 known pre-existing residuals. Commit 33c76cd.
 
 ### Step 2 — Strip `/package.json` from all active preset bundles
 - **Goal:** Remove the `/package.json` code string keys from all 11 active bundles in `constants/presetFiles.ts` (and leave `active: true` / other flags untouched). Keep `/index.html`, `/styles.css`, `/App.js`/`/index.js` etc. as-is.
 - **Reads:** `constants/presetFiles.ts`.
 - **Writes:** `constants/presetFiles.ts`.
 - **Acceptance:** `presetFiles.ts` no longer contains `"/package.json"` for any of the 11 active presets; active bundles are still syntactically valid JS (run a parse / `tsc --noEmit` on the file, or at least a balanced-brace check).
-- **Status:** TODO
-- **Summary:** —
+- **Status:** DONE
+- **Summary:** Removed the `/package.json` code-string block from all 11 active bundles (filesReact, filesReactTs, filesStyledComponents{,Ts}, filesFramerMotion{,Ts}, filesReactThree{,Ts}, filesP5, filesTypescript, filesHtmlCssJs); next/next-ts and commented-out variants untouched; `active: true` on filesP5/sketch.js preserved. tsc --noEmit shows only the 5 known pre-existing residuals. Commit 154ee41.
 
 ### Step 3 — Wire `customSetup.dependencies`/`entry`/`environment` in SandEditor.tsx and SandEditorLoaded.tsx
 - **Goal:** Pass `customSetup={{ dependencies: presets[preset].dependencies, entry: presets[preset].entry }}` (and `environment` where needed) to the two editor provider blocks.
 - **Reads:** `components/SandEditor.tsx`, `components/SandEditorLoaded.tsx`, `constants/presets.ts`.
 - **Writes:** `components/SandEditor.tsx`, `components/SandEditorLoaded.tsx`.
 - **Acceptance:** Each provider block contains one `customSetup={{ ... }}` with `dependencies` (and `entry` where the preset specifies it). `presets[preset].dependencies` is typed, not `{}`.
-- **Status:** TODO
-- **Summary:** —
+- **Status:** DONE
+- **Summary:** Replaced the commented-out `customSetup` placeholder in both editor provider blocks with a live `customSetup={{ dependencies: ..., devDependencies: ... }}` (SandEditor: `presets[preset]`, SandEditorLoaded: `presets[cobble.preset]`); `entry`/`environment` intentionally omitted (no `entry` field exists yet — Step 5). tsc --noEmit shows only the 5 known pre-existing residuals. Commit a1484fe.
 
 ### Step 4 — Wire `customSetup` in SandPreview.tsx (both branches)
 - **Goal:** Extend `customSetup` in both the embed and non-embed branches of `SandPreview.tsx` to carry `dependencies` (and `entry` where specified), matching the editors.
 - **Reads:** `components/SandPreview.tsx`, `constants/presets.ts`.
 - **Writes:** `components/SandPreview.tsx`.
 - **Acceptance:** Both branches pass `customSetup={{ dependencies: preset.dependencies, entry: preset.entry }}` (guarded by the existing `presets[cobble.preset] ?? presets.react` lookup); no new imports needed.
-- **Status:** TODO
-- **Summary:** —
+- **Status:** DONE
+- **Summary:** Both branches in SandPreview.tsx now pass `customSetup={{ dependencies: preset.dependencies, devDependencies: preset.devDependencies }}` (identical; embed inside the `h-full w-full` wrapper, non-embed inside `<> <SandpackProvider ...>`). No entry/environment (no preset has `entry` yet — Step 5). tsc --noEmit shows only the 5 known pre-existing residuals. Commit f97c7c2.
 
 ### Step 5 — Verify react-family entry path vs template `main` (react-ts entry wiring)
 - **Goal:** Confirm `entry` from `customSetup` overrides the template `main` (`/App.js` for react, `/App.tsx` for react-ts) so the app's intended `/index.js` / `/index.tsx` entry is used, or set `entry` explicitly per react-family preset.
 - **Reads:** `constants/presets.ts`, `constants/presetFiles.ts`, and the react-ts bundle (`/index.tsx` / `/App.tsx` paths).
 - **Writes:** `constants/presets.ts` (only the `entry` field — 11 entries).
 - **Acceptance:** Every react-family preset has an explicit `entry` (e.g. `"/index.tsx"`) or the template's `main` is a verified no-op; the react-ts preset does not silently fall back to the template's `/App.tsx`.
-- **Status:** TODO
-- **Summary:** —
+- **Status:** DONE
+- **Summary:** All 8 react-family presets now carry explicit `entry` (`/index.js` for react / styled-components / framer-motion / @react-three; `/index.tsx` for their -ts variants) matching each bundle's actual entry path; `entry?: string` added to the Presets type. tsc --noEmit shows only the 5 known pre-existing residuals. Commit 1a73cf4.
 
 ### Step 6 — Sanity run (manual, no build)
 - **Goal:** Verify that the editor + gallery + saved-editor surfaces render with the new `customSetup` wiring; no build is run.
