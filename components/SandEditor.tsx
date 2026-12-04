@@ -4,6 +4,7 @@ import { SandpackCodeEditor, SandpackConsole, SandpackFile, SandpackFileExplorer
 import { nightOwl } from '@codesandbox/sandpack-themes';
 import presets from '@constants/presets';
 import PresetDropdown, { Preset } from '@components/PresetDropdown';
+import { Option } from '@components/ui/Dropdown';
 import { AnimatePresence, Variants, motion } from 'motion/react';
 import useWindowSize from '@hooks/useWindowSize';
 import { useUser } from '@clerk/nextjs';
@@ -16,7 +17,7 @@ import { Button, Input } from './ui';
 
 type SandLayoutProps = {
   preset: Preset;
-  onChangePreset: (preset: unknown) => void;
+  onChangePreset: (option: Option) => void;
 }
 
 const toolVariants: Variants = {
@@ -303,8 +304,8 @@ const SandLayout = ({ onChangePreset, preset }: SandLayoutProps) => {
 export default function SandEditor() {
   const [preset, setPreset] = useState<Preset>('react');
 
-  const onChangePreset = (newValue: unknown) => {
-    setPreset(newValue as Preset)
+  const onChangePreset = (option: Option) => {
+    setPreset(option.name as Preset)
   }
 
 

@@ -4,6 +4,7 @@ import { Sandpack, SandpackCodeEditor, SandpackConsole, SandpackFileExplorer, Sa
 import { nightOwl } from '@codesandbox/sandpack-themes';
 import presets from '@constants/presets';
 import PresetDropdown, { Preset } from '@components/PresetDropdown';
+import { Option } from '@components/ui/Dropdown';
 import { Button, Input } from "./ui";
 import { AnimatePresence, Variants, motion } from 'motion/react';
 import useWindowSize from '@hooks/useWindowSize';
@@ -20,7 +21,7 @@ type PageProps = {
 type SandLayoutProps = {
   cobble: CobbleServer;
   preset: Preset;
-  onChangePreset: (preset: unknown) => void;
+  onChangePreset: (option: Option) => void;
 }
 
 export type Cobble = {
@@ -313,8 +314,8 @@ const SandLayout = ({ cobble, onChangePreset, preset }: SandLayoutProps) => {
 export default function SandEditorLoaded({ cobble }: PageProps) {
   const [preset, setPreset] = useState<Preset>(cobble.preset);
 
-  const onChangePreset = (newValue: unknown) => {
-    setPreset(newValue as Preset)
+  const onChangePreset = (option: Option) => {
+    setPreset(option.name as Preset)
   }
 
 
