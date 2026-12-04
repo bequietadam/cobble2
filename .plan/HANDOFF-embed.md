@@ -28,3 +28,7 @@ Final review subagent: ALL criteria PASS. Baseline tsc unchanged (5 presets/** e
 - SandPreview is shared with the (main) gallery — non-embed path must stay byte-identical (showRefreshButton={false}, no `showRestartButton`).
 - Do not re-add `@vercel/analytics` to the embed layout (intentional).
 - Empty `<head>` in embed layout is intentional (no chrome). Original hero styling was left OUT of `app/embed/globals.css`.
+
+## Height fix — DONE (2026-12-04, branch feat/update-embed)
+
+- Commit `b332a13`: `height: '100%'` on embed-branch `SandpackLayout` inline style + `style={{ height: '100%' }}` on `SandpackPreview` (embed branch only). tsc delta 0 (5 baseline presets errors). Runtime verification remains owner-only — NOT done here.
