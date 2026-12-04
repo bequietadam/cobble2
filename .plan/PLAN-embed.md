@@ -120,4 +120,4 @@ Status legend: `TODO` / `IN_PROGRESS` / `DONE` / `BLOCKED`
 - **Writes:** `components/SandPreview.tsx`
 - **Acceptance:** `node_modules/.bin/tsc --noEmit` shows only the 5 baseline presets errors; `git diff` shows only this file (embed branch); `grep -F "height: '100%'" components/SandPreview.tsx` exits 0.
 - **Status:** DONE
-- **Summary:** Added `height: '100%'` to the embed-branch `SandpackLayout` inline style and `style={{ height: '100%' }}` to `SandpackPreview` (forwarded to the stack child div); iframe inner container already fills. Gallery path untouched. Commit pending (see HANDOFF-embed.md).
+- **Summary:** Added `height: '100%'` to the embed-branch `SandpackLayout` inline style and `style={{ height: '100%' }}` to `SandpackPreview` (forwarded to the stack child div); iframe inner container already fills. Gallery path untouched. tsc delta 0 (5 baseline presets errors). Commit `b332a13` (docs commit `59a5b7a`). Owner-verified live 2026-12-04.

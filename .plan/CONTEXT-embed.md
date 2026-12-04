@@ -62,7 +62,7 @@ UI migration (HeroUI → custom components, 21 steps, branch `feat/update` @ adc
 - `proxy.ts` `isPublicRoute` currently ONLY allows `/`, `/cairn`, `/editor`, `/editor/:id`;
   `/embed/:id` must be added or the embed still requires sign-in (blocker).
 - `getCobble` throws on DB errors; the runtime MongoDB connection is the owner's responsibility —
-  CI cannot verify the embed at runtime (acceptance is tsc/grep/git status only).
+  runtime verification owner-confirmed 2026-12-04 (embed works, fills the page); CI cannot verify it (tsc/grep/git status only).
 - Empty `<head>` in the embed layout is intentional (no chrome/title bar in the embed).
 
 ## Step 1 decisions (2026-12-02)
@@ -88,3 +88,4 @@ UI migration (HeroUI → custom components, 21 steps, branch `feat/update` @ adc
 
 - Root cause: Sandpack's stitches theme sets `.sp-layout > .sp-stack` layout height default to "300px" ($layout$height) while SandpackLayout's inline style only sets `border: 'none'`, so the stack child kept 300px. Fix: `height: '100%'` inline on `SandpackLayout` + `style={{ height: '100%' }}` on `SandpackPreview` (typed PreviewProps.style, forwarded to the stack div) — embed branch only.
 - html/body/wrapper chain already full-height (`h-full` on html/body + `<div className="h-full w-full">` + provider `style={{ height: '100%' }}`); iframe fills its container (height:100% class) but its 2000px max-height cap is intentionally kept; gallery path byte-identical.
+- Owner-verified live 2026-12-04: the embed fills the page and works.
