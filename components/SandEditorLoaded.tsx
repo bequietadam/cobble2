@@ -326,9 +326,7 @@ export default function SandEditorLoaded({ cobble }: PageProps) {
         flexGrow: 1,
         padding: 16,
       }}
-      // customSetup={{
-      //   dependencies:  presets[cobble.preset].dependencies,
-      // }}
+      customSetup={{ dependencies: presets[cobble.preset].dependencies, devDependencies: presets[cobble.preset].devDependencies, }}
       files={cobble.files}
       theme={nightOwl}
       template={presets[cobble.preset].template}
