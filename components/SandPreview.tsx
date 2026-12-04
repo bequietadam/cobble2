@@ -20,6 +20,7 @@ export default function SandPreview({ cobble, embed }: SandPreviewProps) {
           customSetup={{
             dependencies: preset.dependencies,
             devDependencies: preset.devDependencies,
+            entry: preset.entry,
           }}
           files={cobble.files as SandpackFiles}
           theme="dark"
@@ -53,6 +54,7 @@ export default function SandPreview({ cobble, embed }: SandPreviewProps) {
         customSetup={{
           dependencies: preset.dependencies,
           devDependencies: preset.devDependencies,
+          entry: preset.entry,
         }}
         files={cobble.files as SandpackFiles}
         theme="dark"
