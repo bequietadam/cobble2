@@ -186,8 +186,8 @@ Today the react-family uses `"react"`/`"react-ts"` (environment `create-react-ap
 - **Reads:** `constants/presets.ts`, `constants/presetFiles.ts` (only the active bundles filesTypescript/filesHtmlCssJs and the final export map), `components/SandEditor.tsx`, `components/SandEditorLoaded.tsx`, `components/SandPreview.tsx`.
 - **Writes:** `constants/presets.ts`, `constants/presetFiles.ts`, `components/SandEditor.tsx`, `components/SandEditorLoaded.tsx`, `components/SandPreview.tsx`.
 - **Acceptance:** `npx tsc --noEmit` in cobble2 shows ONLY the 5 known pre-existing residuals (App.p.tsx TS2503, index.p.tsx TS2307 + TS2345, 2× TS1192 in presets/{react,react-ts}/index.ts) — no new errors. `grep -n "template" components/` returns nothing; `grep -n "template" constants/presets.ts` returns only commented-out lines (the commented-out next/next-ts entries and the newly commented template lines). Every active preset has explicit `environment`; p5.js/typescript/html-css-js each have explicit `entry`; filesTypescript `"/index.ts"` and filesHtmlCssJs `"/index.js"` each carry `active: true`. Commit with git: message `"step 7: replace template with explicit customSetup.environment"` (per-step commits, as steps 1–5 did), then mark Status: DONE and fill in Summary (≤3 lines).
-- **Status:** TODO
-- **Summary:** —
+- **Status:** DONE
+- **Summary:** All 11 active presets have explicit `environment` (react family → `"create-react-app"`; four -ts presets → `"create-react-app-typescript"`, user-decided 2026-12-05, unverified; p5.js → `"static"`; typescript → `"parcel"`; html-css-js → `"parcel"`). `template:` lines commented out in presets.ts (kept as comments; `template?: SandpackPredefinedTemplate` kept in the Presets type + import); explicit `entry` added to p5.js (`/index.html`), typescript (`/index.ts`), html-css-js (`/index.js`); `active: true` added to filesTypescript `/index.ts` and filesHtmlCssJs `/index.js`; `template=` attribute removed from the 4 provider sites with `environment` added to each customSetup block. tsc shows only the 5 known pre-existing residuals. Commit 6f83b1e.
 
 ## Cross-step notes
 
