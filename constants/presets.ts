@@ -1,10 +1,11 @@
-import { SandpackPredefinedTemplate } from '@node_modules/@codesandbox/sandpack-react/dist';
+import { SandpackPredefinedTemplate, SandboxEnvironment } from '@node_modules/@codesandbox/sandpack-react/dist';
 import files from './presetFiles';
 import react from '../presets/react/index'
 
 type Presets = {
   [key: string]: {
-    template: SandpackPredefinedTemplate;
+    template?: SandpackPredefinedTemplate;
+    environment: SandboxEnvironment;
     dependencies: Record<string, string>;
     devDependencies?: Record<string, string>;
     entry?: string;
@@ -16,7 +17,8 @@ type Presets = {
 
 const presets: Presets = {
   "react": {
-    template: "react",
+    // template: "react",
+    environment: "create-react-app",
     entry: "/index.js",
     dependencies: {
       "react": "^18.0.0",
@@ -27,7 +29,8 @@ const presets: Presets = {
     files: files['react'],
   },
   "react-ts": {
-    template: "react-ts",
+    // template: "react-ts",
+    environment: "create-react-app-typescript",
     entry: "/index.tsx",
     dependencies: {
       "react": "^18.0.0",
@@ -56,7 +59,8 @@ const presets: Presets = {
   //   files: files['next-ts'],
   // },
   "styled-components": {
-    template: "react",
+    // template: "react",
+    environment: "create-react-app",
     entry: "/index.js",
     dependencies: {
       "react": "^18.0.0",
@@ -68,7 +72,8 @@ const presets: Presets = {
     files: files['styled-components'],
   },
   "styled-components-ts": {
-    template: "react-ts",
+    // template: "react-ts",
+    environment: "create-react-app-typescript",
     entry: "/index.tsx",
     dependencies: {
       "react": "^18.0.0",
@@ -85,7 +90,8 @@ const presets: Presets = {
     files: files['styled-components-ts'],
   },
   "framer-motion": {
-    template: "react",
+    // template: "react",
+    environment: "create-react-app",
     entry: "/index.js",
     dependencies: {
       "react": "^18.0.0",
@@ -98,7 +104,8 @@ const presets: Presets = {
     files: files['framer-motion'],
   },
   "framer-motion-ts": {
-    template: "react-ts",
+    // template: "react-ts",
+    environment: "create-react-app-typescript",
     entry: "/index.tsx",
     dependencies: {
       "react": "^18.0.0",
@@ -116,7 +123,8 @@ const presets: Presets = {
     files: files['framer-motion-ts'],
   },
   "@react-three": {
-    template: "react",
+    // template: "react",
+    environment: "create-react-app",
     entry: "/index.js",
     dependencies: {
       "react": "^18.0.0",
@@ -131,7 +139,8 @@ const presets: Presets = {
     files: files['@react-three'],
   },
   "@react-three-ts": {
-    template: "react-ts",
+    // template: "react-ts",
+    environment: "create-react-app-typescript",
     entry: "/index.tsx",
     dependencies: {
       "react": "^18.0.0",
@@ -152,13 +161,17 @@ const presets: Presets = {
   },
 
   "p5.js": {
-    template:"static",
+    // template:"static",
+    environment: "static",
+    entry: "/index.html",
     dependencies: {},
     externalResources: [],
     files: files['p5.js'],
   },
   "typescript": {
-    template: "vanilla-ts",
+    // template: "vanilla-ts",
+    environment: "parcel",
+    entry: "/index.ts",
     dependencies: {},
     devDependencies: {
       "typescript": "^4.0.0",
@@ -173,7 +186,9 @@ const presets: Presets = {
   //   files: files['html-css'],
   // },
   "html-css-js": {
-    template: "vanilla",
+    // template: "vanilla",
+    environment: "parcel",
+    entry: "/index.js",
     dependencies: {},
     externalResources: ["https://code.jquery.com/jquery-3.7.1.min.js"],
     files: files['html-css-js'],

@@ -21,10 +21,10 @@ export default function SandPreview({ cobble, embed }: SandPreviewProps) {
             dependencies: preset.dependencies,
             devDependencies: preset.devDependencies,
             entry: preset.entry,
+            environment: preset.environment,
           }}
           files={cobble.files as SandpackFiles}
           theme="dark"
-          template={preset.template}
           options={{
             externalResources: preset.externalResources,
           }}
@@ -57,10 +57,10 @@ export default function SandPreview({ cobble, embed }: SandPreviewProps) {
           dependencies: preset.dependencies,
           devDependencies: preset.devDependencies,
           entry: preset.entry,
+          environment: preset.environment,
         }}
         files={cobble.files as SandpackFiles}
         theme="dark"
-        template={preset.template}
         options={{
           externalResources: preset.externalResources,
           // visibleFiles: ["/App.js", "/Button.js"],

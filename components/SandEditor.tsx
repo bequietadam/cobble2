@@ -317,10 +317,9 @@ export default function SandEditor() {
         flexGrow: 1,
         padding: 16,
       }}
-      customSetup={{ dependencies: presets[preset].dependencies, devDependencies: presets[preset].devDependencies, entry: presets[preset].entry, }}
+      customSetup={{ dependencies: presets[preset].dependencies, devDependencies: presets[preset].devDependencies, entry: presets[preset].entry, environment: presets[preset].environment }}
       files={presets[preset].files as SandpackFiles}
       theme={nightOwl}
-      template={presets[preset].template}
       options={{
         externalResources: presets[preset].externalResources,
         //   // visibleFiles: ["/App.js", "/Button.js"],

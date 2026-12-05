@@ -1408,7 +1408,8 @@ const filesTypescript = {
   "/index.ts": {
     code:
       `import "./styles.css";
-document.getElementById("app").innerHTML = '<h1>Hello TypeScript world</h1>';`
+document.getElementById("app").innerHTML = '<h1>Hello TypeScript world</h1>';`,
+    active: true,
   },
   "/styles.css": {
     code:
@@ -1666,7 +1667,8 @@ const filesHtmlCssJs = {
   "/index.js": {
     code:
       `import "./styles.css";
-document.getElementById("app").innerHTML = '<h1>Hello HTML, CSS & JS world</h1>';`
+document.getElementById("app").innerHTML = '<h1>Hello HTML, CSS & JS world</h1>';`,
+    active: true,
   },
   "/styles.css": {
     code:
