@@ -6,9 +6,9 @@ Source of truth: `.plan/PLAN-sandpack.md` (steps, acceptance, assumptions). Plan
 Migrate preset metadata out of baked `/package.json` code strings into `customSetup` + per-app `files`.
 
 ## Branch & baseline
-- Branch: `feat/update-sandpack` @ `f07a945` (includes merged `feat/update-embed` @ `ae77d30` — embed fills viewport height + entry wiring). Not pushed.
+- Branch: `feat/update-sandpack` @ `a5d729d` (includes merged `feat/update-embed` @ `ae77d30` — embed fills viewport height + entry wiring). Not pushed.
 - Baseline tsc (`npx tsc --noEmit`): 5 known pre-existing residuals only — `App.p.tsx` TS2503, `index.p.tsx` TS2307 + TS2345, 2× TS1192 (`presets/{react,react-ts}/index.ts` TS1192). Delta must stay EMPTY.
-- Working tree: clean apart from the two plan files (`PLAN-sandpack.md` / `HANDOFF-sandpack.md`).
+- Working tree: clean (all plan/code work committed).
 
 ## DONE (each with its commit)
 - Step 1 — `33c76cd`: real dependency maps for all 11 active presets (+ devDependencies for -ts react-family & typescript; p5.js/html-css-js left `{}`).
