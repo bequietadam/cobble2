@@ -44,3 +44,7 @@ Step 1 captures the baseline: `node_modules/.bin/tsc --noEmit` output + baseline
 ## Docs updates + visual checklist (owner decision 2026-12-02: YES)
 
 After the final gate (Step 20), update `.plan/cobbles-context.md` §20: mark each fixed gap done with the commit hash (`git log --oneline`), refresh the §20.1 snapshot (HEAD moves to the final hash), §20.4 (what's NOT done), §20.5 (suggested order → final status), and record the final-gate + grep results. Then run the manual visual checklist (owner-only, no automated check): page transition actually animates (`#container` fades/blurs over 250ms on nav click) · dropdown opens/closes via trigger + Escape + outside-click · selected preset name shows in the trigger (editor) · cairn grid 1→2→3→4 columns · editor loads with simplified Button/Input styles · `button:disabled` + `:focus-visible` state visible · `.chip` pill renders · dark theme intact.
+
+## Preset-switch preview refresh (2026-12-05)
+- `SandpackProvider` remounts on preset switch via `key={preset}` in `components/SandEditor.tsx` and `components/SandEditorLoaded.tsx` (fresh client + iframe, matching the environment-change mechanism). SandEditorLoaded now reads provider metadata (`customSetup` deps/devDeps/entry/environment + `externalResources`) from the SELECTED preset (`presets[preset]`), not the saved `cobble.preset`; `files` stays `cobble.files`.
+- Accepted tradeoff: code-editor undo state + SandLayout state (title, newFileName, resizeValue) reset on preset switch ("start with this starter bundle" action).
