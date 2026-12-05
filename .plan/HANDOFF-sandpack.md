@@ -19,18 +19,16 @@ Migrate preset metadata out of baked `/package.json` code strings into `customSe
 - Fix — `6a39f0b`: dropdown Option → preset name extraction (`setPreset(option.name as Preset)`).
 - Merge — `ae77d30`: `feat/update-embed` merged in (embed height fix; embed branch carries customSetup entry wiring).
 - Step 6 — DONE (owner-verified 2026-12-04): save/edit/open/delete/gallery/embed/preset-change all verified. Unblocks Step 7.
+- Step 7 — `6f83b1e` (`"step 7: replace template with explicit customSetup.environment"`): `template:` lines commented out in presets.ts (kept as comments); explicit `environment` added to all 11 active presets + `entry` added to p5.js/typescript/html-css-js; `active: true` added to filesTypescript `/index.ts` and filesHtmlCssJs `/index.js`; `template=` removed from all 4 provider sites, `environment` added to each customSetup block. tsc unchanged (5 known residuals). Status DONE (plan commit `95cc8a6`).
 
-## NEXT / REMAINING — Step 7 only
-- Step 7 (plan, TODO) — Replace `template` with explicit `customSetup.environment` (user-decided 2026-12-05: **comment out, don't delete, the template attribute in the presets**):
-  - `constants/presets.ts`: comment out the `template:` line in each of the 11 active presets (kept as comments); keep `template?: SandpackPredefinedTemplate` in the Presets type (optional, for reference) + the `SandpackPredefinedTemplate` import; add explicit `environment` per preset — react family → `"create-react-app"`; the four -ts presets → `"create-react-app-typescript"` (**owner-decided 2026-12-05, unverified** — no shipped sandpack template sets it; react-ts ships `create-react-app`; the value only exists for the client's auto-detection of the `react-scripts-ts` package, which this app does not use; backend is external and unverified); p5.js → `"static"`; typescript → `"parcel"`; html-css-js → `"parcel"`.
-  - Add explicit `entry` to the three previously no-entry presets: p5.js → `"/index.html"` (static template's main), typescript → `"/index.ts"` (vanilla-ts template's main), html-css-js → `"/index.js"` (vanilla template's main) — so generated package.json doesn't throw.
-  - `constants/presetFiles.ts`: add `active: true` to filesTypescript `/index.ts` and filesHtmlCssJs `/index.js` (p5.js already sets `active: true` on sketch.js) so the active-file tab stays on the main file — no template no longer provides a `main`, else the active file falls back to the first bundle file (/index.html).
-  - 4 provider sites (SandEditor ~323, SandEditorLoaded ~333, SandPreview ~27 & ~63): remove the `template={...}` attribute; add `environment` to the existing customSetup block (SandEditor: `presets[preset].environment`; SandEditorLoaded: `presets[cobble.preset].environment`; SandPreview: both branches, `preset.environment`).
-- Step 7 acceptance (all four): `npx tsc --noEmit` shows only the 5 known pre-existing residuals (no new errors); `grep -n "template" components/` returns nothing and `grep -n "template" constants/presets.ts` returns only commented-out lines (commented next/next-ts entries + the newly commented template lines); every active preset has explicit `environment`; p5.js/typescript/html-css-js each have explicit `entry`; filesTypescript `/index.ts` and filesHtmlCssJs `/index.js` each carry `active: true`. Implementation step — commit with git (`"step 7: ..."`, per-step convention) and mark Step 7 DONE.
+## NEXT / REMAINING — none — all steps DONE
+- Steps 1–7 all DONE on `feat/update-sandpack`. No remaining plan work.
 
 ## Gotchas
 - Do NOT resurrect/delete commented-out `next`/`next-ts` presets or their bundles.
 - `devDependencies: undefined` for non-`-ts` presets is expected/valid.
 - SandEditorLoaded keeps bare `cobble.files` (NO cast); SandEditor keeps `presets[preset].files as SandpackFiles` — keep the asymmetry.
-- `template` is still the environment/compiler/`main` source today (Step 7 replaces it: commented out in presets.ts, removed from the 4 provider sites — kept as comments, not deleted); p5.js already has active:true on sketch.js.
+- `template` is commented out in presets.ts (kept as comments, not deleted) and removed from all 4 provider sites; `environment` now comes from `customSetup.environment`; p5.js already has active:true on sketch.js.
+- Owner-decided 2026-12-05 (unverified): the four -ts presets use `create-react-app-typescript` — no shipped sandpack template sets it (react-ts ships `create-react-app`); the value only exists for client auto-detection of `react-scripts-ts`, which this app does not use; backend is external and unverified. Flip-back path: edit the 4 -ts `environment` lines → `create-react-app`.
+- `grep -n "template" constants/presets.ts` now returns the type line (`template?: SandpackPredefinedTemplate`) plus only commented-out lines — the type line is kept intentionally (kept for reference).
 - Baseline tsc residuals unchanged; no build/dev run in plan context (owner verifies in the browser).
