@@ -311,6 +311,7 @@ export default function SandEditor() {
 
   return (
     <SandpackProvider
+      key={preset}
       style={{
         display: 'flex',
         flexDirection: 'column',
