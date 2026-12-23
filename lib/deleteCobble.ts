@@ -2,8 +2,14 @@
 import clientPromise from "./mongodb";
 import { ObjectId } from "mongodb";
 import { revalidatePath } from 'next/cache'
+import { auth } from "@clerk/nextjs/server";
 
 export default async function deleteCobble(id: string) {
+
+  const { userId } = await auth();
+  if (!userId) {
+    throw new Error("Not authenticated");
+  }
 
   try {
     const client = await clientPromise;
@@ -11,6 +17,7 @@ export default async function deleteCobble(id: string) {
 
     const cobble = await db.collection("cobbles").deleteOne({
       _id: new ObjectId(id),
+      $or: [{ userId }, { userId: { $exists: false } }],
     });
 
     revalidatePath('/cairn')
