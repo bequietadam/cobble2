@@ -7,12 +7,13 @@ Next.js 16 + Clerk + MongoDB + Sandpack code-editor site ("Cobbles"); phase: spl
 ## DONE
 - Plan set: `.plan/PLAN-ui.md` + CONTEXT-ui.md phase section (`e4905b0`); backfill-owner revision (`5a1f9e8`). Plan + all 16 assumptions approved by owner 2026-12-23.
 - Branch `feat/user-collection` cut from `release/update` @ `aa0054f` (pending .plan docs committed there first).
+- Step 1 — cobble types in `components/SandEditorLoaded.tsx` (`de6f5e1`): Cobble += userId?/isPublic?/lists?, exported ListDoc; tsc delta EMPTY.
 
 ## NEXT
-- Steps 1–14 of `.plan/PLAN-ui.md` — commit-ledger mode: resume = "pick up the first step whose work is not yet committed" (`git log --oneline` on `feat/user-collection` vs step titles).
+- Steps 2–14 of `.plan/PLAN-ui.md` — commit-ledger mode: resume = "pick up the first step whose work is not yet committed" (`git log --oneline` on `feat/user-collection` vs step titles).
 
 ## Exact next step
-- Step 1 — cobble types: extend `components/SandEditorLoaded.tsx` (`userId?`/`isPublic?`/`lists?` on Cobble + exported `ListDoc`). [DISPATCHED]
+- Step 2 — addCobble: server-side `getAuth(req)` + 401 gate + `userId`/`isPublic: false` at insert (`pages/api/addCobble.js`). [DISPATCHED]
 
 ## Decisions & gotchas
 - Commits `step N: <title>` on `feat/user-collection`; never push; user owns branch operations.
@@ -36,5 +37,5 @@ Next.js 16 + Clerk + MongoDB + Sandpack code-editor site ("Cobbles"); phase: spl
 - None.
 
 ## Active knobs
-- Commits: per-step — Checkpoints: every step (owner-approved 2026-12-23).
+- Commits: per-step — Checkpoints: **run all steps without human pauses; stop only on BLOCKED, unexpected results, owner-decision points, or USER-ACTION** (owner instruction 2026-12-23 "continue all steps as long as nothing unexpected or requiring me double checking it happens"; supersedes per-step checkpoints).
 - Model: 35B IQ3_XXS via local provider — Capabilities: vision no / browser no / network yes.
