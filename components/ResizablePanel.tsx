@@ -22,6 +22,7 @@ export default function ResizablePanel({
 }: ResizableProps) {
     const { width } = useDocumentClientSize();
     const [isDragging, setIsDragging] = useState(false);
+    const [dragBounds, setDragBounds] = useState<{ top: number; bottom: number; left: number; right: number } | undefined>(undefined);
     const mWidth = useMotionValue(
         initWidth > maxWidth ? maxWidth : initWidth < minWidth ? minWidth : initWidth
     );
@@ -51,7 +52,7 @@ export default function ResizablePanel({
     return (
         <div className={'flex  flex-col relative overflow-hidden min-h-0'}>
             <motion.div
-                className="flex"
+                className="flex h-full min-w-0"
                 style={{
                     width: mWidth,
                     cursor: isDragging ? "col-resize" : "", //put on body tag instead
@@ -61,13 +62,17 @@ export default function ResizablePanel({
                 }}
             >{children}</motion.div>
             <motion.div
-                className="w-1 h-full absolute top-0 right-0 box-border z-0" // add "border-r-2 border-black" if needed
+                className="w-1 h-full absolute top-0 right-0 box-border z-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" // add "border-r-2 border-black" if needed
                 style={{
                     cursor: "col-resize",
                     touchAction: "none"
                 }}
+                tabIndex={0}
+                role="separator"
+                aria-label="Resize editor panel"
+                aria-orientation="vertical"
                 drag="x"
-                dragConstraints={{ top: 0, left: 0, right: 0, bottom: 0 }}
+                dragConstraints={dragBounds}
                 dragElastic={0}
                 dragMomentum={false}
                 onDrag={handleDrag}
@@ -76,6 +81,8 @@ export default function ResizablePanel({
                 }}
                 onDragStart={() => {
                     setIsDragging(true);
+                    const current = mWidth.get();
+                    setDragBounds({ top: 0, bottom: 0, left: minWidth - current, right: maxWidth - current });
                 }}
             >
             </motion.div>
