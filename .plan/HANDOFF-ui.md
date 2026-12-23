@@ -8,12 +8,15 @@ Next.js 16 + Clerk + MongoDB + Sandpack code-editor site ("Cobbles"); phase: spl
 - Plan set: `.plan/PLAN-ui.md` + CONTEXT-ui.md phase section (`e4905b0`); backfill-owner revision (`5a1f9e8`). Plan + all 16 assumptions approved by owner 2026-12-23.
 - Branch `feat/user-collection` cut from `release/update` @ `aa0054f` (pending .plan docs committed there first).
 - Step 1 — cobble types in `components/SandEditorLoaded.tsx` (`de6f5e1`): Cobble += userId?/isPublic?/lists?, exported ListDoc; tsc delta EMPTY.
+- Step 2 — `pages/api/addCobble.js` (`3a57737`): getAuth(req) → 401 no userId; insert stamps server-resolved userId + isPublic:false; body never a userId source.
+- Step 3 — `pages/api/editCobble.js` (`b767dd2`): getAuth + 401; filter `{_id, $or:[{userId},{userId:{$exists:false}}]}`; 403 on matchedCount 0; $set still only the 5 fields.
+- Step 4 — `lib/deleteCobble.ts` (`14e554f`): await auth() + throw (before try/catch); ownership filter; revalidatePath('/cairn') kept.
 
 ## NEXT
-- Steps 2–14 of `.plan/PLAN-ui.md` — commit-ledger mode: resume = "pick up the first step whose work is not yet committed" (`git log --oneline` on `feat/user-collection` vs step titles).
+- Steps 5–14 of `.plan/PLAN-ui.md` — commit-ledger mode: resume = "pick up the first step whose work is not yet committed" (`git log --oneline` on `feat/user-collection` vs step titles).
 
 ## Exact next step
-- Step 2 — addCobble: server-side `getAuth(req)` + 401 gate + `userId`/`isPublic: false` at insert (`pages/api/addCobble.js`). [DISPATCHED]
+- Step 5 — public page: strip user gating from `components/CobbleList.tsx` (intermediate all-cobbles state). [DISPATCHED]
 
 ## Decisions & gotchas
 - Commits `step N: <title>` on `feat/user-collection`; never push; user owns branch operations.
@@ -30,6 +33,7 @@ Next.js 16 + Clerk + MongoDB + Sandpack code-editor site ("Cobbles"); phase: spl
 - limit(20) on user list; NO nav change this phase; delete UI not added this phase (deleteCobble only hardened).
 
 ## Environmental constraints
+- `tsc --noEmit` intermittently EXITS 2 while printing exactly the baseline errors (seen at step 1 + step 4; re-runs exit 1 with identical output). Trust the OUTPUT delta vs the 5 recorded residuals, NOT the exit code.
 - Shell: paths contain literal `(main)` — quote them (`"app/(main)/..."`); use `git -C` instead of `cd`.
 - `.plan/cobbles-context.md` is 261KB — grep sections, never read whole.
 
