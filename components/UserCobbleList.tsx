@@ -4,6 +4,8 @@ import { motion, Variants } from 'motion/react';
 import { Button, Card, Input } from '@components/ui';
 import { CobbleServer } from './SandEditorLoaded';
 import AlertMessage from './AlertMessage';
+import SandPreview from './SandPreview';
+import UserCobbleHoverCard from './UserCobbleHoverCard';
 import { renameCobble, setCobblePublic } from '@lib/updateCobble';
 import { addCobbleToList, removeCobbleFromList } from '@lib/userLists';
 
@@ -102,85 +104,92 @@ function CobbleManageCard({ cobble, lists }: { cobble: CobbleServer; lists: stri
   };
 
   return (
-    <Card className="w-full rounded-2xl bg-white/5 border border-white/10 p-4 flex flex-col gap-3 text-sm text-white/80">
+    <Card className="relative group w-full rounded-2xl bg-white/5 border border-white/10 overflow-hidden flex flex-col text-sm text-white/80">
 
-      <Input
-        placeholder="Cobble title"
-        value={title}
-        onChange={setTitle}
-      />
-      <Button
-        color="primary"
-        disabled={title.trim() === '' || title === cobble.title}
-        onClick={handleRename}
-      >
-        Save title
-      </Button>
-
-      <label className="flex items-center gap-2">
-        <input
-          type="checkbox"
-          className="h-4 w-4 accent-white"
-          checked={!!cobble.isPublic}
-          onChange={(e) => handleTogglePublic(e.target.checked)}
-        />
-        Public
-      </label>
-
-      <div className="flex flex-col gap-2">
-        <span className="text-white/50">Lists</span>
-
-        <div className="flex gap-2">
-          <select
-            className="flex-1 rounded-lg bg-black/30 border border-white/10 px-2 py-1"
-            value={selectedList}
-            onChange={(e) => setSelectedList(e.target.value)}
-          >
-            <option value="">Select a list…</option>
-            {lists.map((name) => (
-              <option key={name} value={name}>{name}</option>
-            ))}
-          </select>
-          <Button
-            disabled={selectedList === ''}
-            onClick={() => handleAddToList(selectedList)}
-          >
-            Add
-          </Button>
-        </div>
-
-        <div className="flex gap-2">
-          <div className="flex-1">
-            <Input
-              placeholder="New list name"
-              value={newListName}
-              onChange={setNewListName}
-            />
-          </div>
-          <Button
-            disabled={newListName.trim() === ''}
-            onClick={() => handleAddToList(newListName)}
-          >
-            Create &amp; add
-          </Button>
-        </div>
+      <div className="relative w-full">
+        <SandPreview cobble={cobble} />
+        <UserCobbleHoverCard cobble={cobble} />
       </div>
 
-      {(cobble.lists ?? []).length > 0 && (
-        <div className="flex flex-wrap gap-2">
-          {(cobble.lists ?? []).map((name) => (
-            <Button
-              key={name}
-              color="danger"
-              onClick={() => handleRemoveFromList(name)}
-            >
-              {name} ×
-            </Button>
-          ))}
-        </div>
-      )}
+      <div className="p-4 flex flex-col gap-3">
+        <Input
+          placeholder="Cobble title"
+          value={title}
+          onChange={setTitle}
+        />
+        <Button
+          color="primary"
+          disabled={title.trim() === '' || title === cobble.title}
+          onClick={handleRename}
+        >
+          Save title
+        </Button>
 
-      {!!error && <AlertMessage type="error" message={error} />}
+        <label className="flex items-center gap-2">
+          <input
+            type="checkbox"
+            className="h-4 w-4 accent-white"
+            checked={!!cobble.isPublic}
+            onChange={(e) => handleTogglePublic(e.target.checked)}
+          />
+          Public
+        </label>
+
+        <div className="flex flex-col gap-2">
+          <span className="text-white/50">Lists</span>
+
+          <div className="flex gap-2">
+            <select
+              className="flex-1 rounded-lg bg-black/30 border border-white/10 px-2 py-1"
+              value={selectedList}
+              onChange={(e) => setSelectedList(e.target.value)}
+            >
+              <option value="">Select a list…</option>
+              {lists.map((name) => (
+                <option key={name} value={name}>{name}</option>
+              ))}
+            </select>
+            <Button
+              disabled={selectedList === ''}
+              onClick={() => handleAddToList(selectedList)}
+            >
+              Add
+            </Button>
+          </div>
+
+          <div className="flex gap-2">
+            <div className="flex-1">
+              <Input
+                placeholder="New list name"
+                value={newListName}
+                onChange={setNewListName}
+              />
+            </div>
+            <Button
+              disabled={newListName.trim() === ''}
+              onClick={() => handleAddToList(newListName)}
+            >
+              Create &amp; add
+            </Button>
+          </div>
+        </div>
+
+        {(cobble.lists ?? []).length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {(cobble.lists ?? []).map((name) => (
+              <Button
+                key={name}
+                color="danger"
+                onClick={() => handleRemoveFromList(name)}
+              >
+                {name} ×
+              </Button>
+            ))}
+          </div>
+        )}
+
+        {!!error && <AlertMessage type="error" message={error} />}
+      </div>
 
     </Card>
   );
