@@ -7,7 +7,7 @@ export default async function getCobbles() {
   try {
     const client = await clientPromise;
     const db = client.db("cobble");
-    const cobbles = await db.collection("cobbles").find({}).limit(20).toArray();
+    const cobbles = await db.collection("cobbles").find({ isPublic: true }).limit(20).toArray();
 
     return (cobbles);
   } catch (e) {
