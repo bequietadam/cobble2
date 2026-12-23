@@ -4,6 +4,8 @@ Next.js 16 + Clerk + MongoDB + Sandpack code-editor site ("Cobbles"); phase: spl
 
 <!-- Parent-written only. Refresh cadence: every 3 steps after step 5 (5, 8, 11, 14…). -->
 
+> **RESUME HERE (new session, 2026-12-23):** branch `feat/user-collection` @ `91a11da` (step 7 done, tree clean). Next = **step 8** (`lib/userLists.ts`). Read `.plan/PLAN-ui.md` (header + Rules + "## Step 8" + Assumptions/Cross-step notes) and `.plan/CONTEXT-ui.md` phase section first. Owner knob: **run all remaining steps without pausing; stop only on BLOCKED, unexpected results, owner-decision points, or the USER-ACTION backfill (step 13).** Per-step commits `step N: <title>`; tsc-delta-vs-baseline must stay EMPTY. Then continue steps 9–14, final review, FINAL GATE.
+
 ## DONE
 - Plan set: `.plan/PLAN-ui.md` + CONTEXT-ui.md phase section (`e4905b0`); backfill-owner revision (`5a1f9e8`). Plan + all 16 assumptions approved by owner 2026-12-23.
 - Branch `feat/user-collection` cut from `release/update` @ `aa0054f` (pending .plan docs committed there first).
@@ -11,12 +13,15 @@ Next.js 16 + Clerk + MongoDB + Sandpack code-editor site ("Cobbles"); phase: spl
 - Step 2 — `pages/api/addCobble.js` (`3a57737`): getAuth(req) → 401 no userId; insert stamps server-resolved userId + isPublic:false; body never a userId source.
 - Step 3 — `pages/api/editCobble.js` (`b767dd2`): getAuth + 401; filter `{_id, $or:[{userId},{userId:{$exists:false}}]}`; 403 on matchedCount 0; $set still only the 5 fields.
 - Step 4 — `lib/deleteCobble.ts` (`14e554f`): await auth() + throw (before try/catch); ownership filter; revalidatePath('/cairn') kept.
+- Step 5 — `components/CobbleList.tsx` (`57bbf5a`): useUser/deleteCobble gating stripped; guest branch (title Link + h4 + Chip + SandPreview) is the only variant; intermediate all-cobbles state live.
+- Step 6 — `lib/getUserCobbles.ts` (`f8e6da5`): plain modules getUserCobbles(userId) (limit 20) + getUserLists(userId); NO "use server".
+- Step 7 — `lib/updateCobble.ts` (`91a11da`): "use server" renameCobble + setCobblePublic; await auth() + throw; STRICT {_id, userId}; revalidatePath('/user/collection' ×2, '/cairn' ×1). Incident: runtime reported the step agent "failed" but it HAD completed — git-verified per failed-after-report protocol; no retry dispatched, no double work.
 
 ## NEXT
-- Steps 5–14 of `.plan/PLAN-ui.md` — commit-ledger mode: resume = "pick up the first step whose work is not yet committed" (`git log --oneline` on `feat/user-collection` vs step titles).
+- Steps 8–14 of `.plan/PLAN-ui.md` — commit-ledger mode: resume = "pick up the first step whose work is not yet committed" (`git log --oneline` on `feat/user-collection` vs step titles). Head = `91a11da` (step 7); tree clean.
 
 ## Exact next step
-- Step 5 — public page: strip user gating from `components/CobbleList.tsx` (intermediate all-cobbles state). [DISPATCHED]
+- Step 8 — `lib/userLists.ts`: "use server" createList / addCobbleToList ($addToSet + ensure list doc) / removeCobbleFromList ($pull); auth + strict ownership; revalidatePath('/user/collection') ×3. [NOT dispatched — new session dispatches this]
 
 ## Decisions & gotchas
 - Commits `step N: <title>` on `feat/user-collection`; never push; user owns branch operations.
