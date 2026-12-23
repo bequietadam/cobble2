@@ -34,7 +34,7 @@ export default function UserCobbleList({ cobbles, lists }: UserCobbleListProps) 
           variants={containerVariants}
           initial="init"
           animate="anim"
-          className=" p-4 mb-auto overflow-auto grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+          className="p-4 flex-1 min-h-0 w-full overflow-auto grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
         >
           {cobbles.map((cobble) => {
 
