@@ -53,13 +53,19 @@ a:hover {
 }
 
 button {
-  border-radius: 0.2rem;
+  border-radius: 9999px;
   padding: 1rem;
-  box-shadow: 2px 1px 1px #00d;
+  background: #333;
+  border: 1px solid #444;
+  color: #fff;
+  font-size: 0.875rem;
+  box-shadow: none;
 }
 
 button:hover {
-  box-shadow: 5px 5px 5px #00d;
+  border-color: #555;
+  background: #3a3a3a;
+  box-shadow: none;
 }
 
 button.default {
@@ -67,16 +73,19 @@ button.default {
 }
 
 button.primary {
-  background: #00f
+  background: #333
 }
 
 button.danger {
-  background: #804;
-  /* box-shadow: 2px 1px 1px #602; */
+  background: #333;
+  border-color: #f87171;
+  color: #f87171;
 }
 
 button.danger:hover {
-  box-shadow: 5px 5px 5px #602
+  border-color: #fca5a5;
+  color: #fca5a5;
+  background: #3a3a3a;
 }
 
 button:active {
@@ -91,7 +100,7 @@ button:focus-visible {
 button:disabled,
 button:disabled:hover,
 button:disabled:active {
-  opacity: 0.5;
+  opacity: 0.6;
   cursor: not-allowed;
   box-shadow: none;
   transform: none;
@@ -111,10 +120,12 @@ button:disabled:active {
 
 .input {
   display: flex;
+  align-items: center;
   width: 250px;
   background: #333;
-  border-bottom: 2px solid #ddd;
-  padding: 0 2px;
+  border: 1px solid #444;
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
 }
 
 .input input {
@@ -152,10 +163,6 @@ button:disabled:active {
   transition-duration: 250ms;
 }
 
-.page-transition {
-  opacity: 0;
-  filter: blur(12px);
-}
 /* Dropdown */
 .dropdown {
   position: relative;
@@ -172,7 +179,7 @@ button:disabled:active {
   padding: 0.5rem 0.75rem;
   background: #333;
   border: 1px solid #444;
-  border-radius: 8px;
+  border-radius: 9999px;
   box-shadow: none;
   color: #fff;
   text-align: left;
@@ -200,7 +207,7 @@ button:disabled:active {
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .dropdown-value {
