@@ -4,7 +4,7 @@ Next.js 16 + Clerk + MongoDB + Sandpack code-editor site ("Cobbles"); phase: spl
 
 <!-- Parent-written only. Refresh cadence: every 3 steps after step 5 (5, 8, 11, 14…). -->
 
-> **RESUME HERE (new session, 2026-12-23):** branch `feat/user-collection` @ `91a11da` (step 7 done, tree clean). Next = **step 8** (`lib/userLists.ts`). Read `.plan/PLAN-ui.md` (header + Rules + "## Step 8" + Assumptions/Cross-step notes) and `.plan/CONTEXT-ui.md` phase section first. Owner knob: **run all remaining steps without pausing; stop only on BLOCKED, unexpected results, owner-decision points, or the USER-ACTION backfill (step 13).** Per-step commits `step N: <title>`; tsc-delta-vs-baseline must stay EMPTY. Then continue steps 9–14, final review, FINAL GATE.
+> **RESUME HERE (mid-run refresh @ step 8, 2026-12-23):** branch `feat/user-collection` @ `c2241cf` (step 8 done, tree clean). Next = **step 9** (`components/UserCobbleList.tsx` management UI). Read `.plan/PLAN-ui.md` (header + Rules + "## Step 9" + Assumptions/Cross-step notes) and `.plan/CONTEXT-ui.md` phase section first. Owner knob: **run all remaining steps without pausing; stop only on BLOCKED, unexpected results, owner-decision points, or the USER-ACTION backfill (step 13).** Per-step commits `step N: <title>`; tsc-delta-vs-baseline must stay EMPTY. Then continue steps 10–14, final review, FINAL GATE.
 
 ## DONE
 - Plan set: `.plan/PLAN-ui.md` + CONTEXT-ui.md phase section (`e4905b0`); backfill-owner revision (`5a1f9e8`). Plan + all 16 assumptions approved by owner 2026-12-23.
@@ -16,12 +16,13 @@ Next.js 16 + Clerk + MongoDB + Sandpack code-editor site ("Cobbles"); phase: spl
 - Step 5 — `components/CobbleList.tsx` (`57bbf5a`): useUser/deleteCobble gating stripped; guest branch (title Link + h4 + Chip + SandPreview) is the only variant; intermediate all-cobbles state live.
 - Step 6 — `lib/getUserCobbles.ts` (`f8e6da5`): plain modules getUserCobbles(userId) (limit 20) + getUserLists(userId); NO "use server".
 - Step 7 — `lib/updateCobble.ts` (`91a11da`): "use server" renameCobble + setCobblePublic; await auth() + throw; STRICT {_id, userId}; revalidatePath('/user/collection' ×2, '/cairn' ×1). Incident: runtime reported the step agent "failed" but it HAD completed — git-verified per failed-after-report protocol; no retry dispatched, no double work.
+- Step 8 — `lib/userLists.ts` (`c2241cf`): "use server" createList / addCobbleToList ($addToSet + upsert-ensure lists doc via $setOnInsert) / removeCobbleFromList ($pull); auth + strict {_id, userId}; revalidatePath('/user/collection') ×3. Driver-6.20.0 `$pull` typing gap → update doc typed `Record<string, any>` (wire format unchanged); decision appended to CONTEXT-ui.md.
 
 ## NEXT
-- Steps 8–14 of `.plan/PLAN-ui.md` — commit-ledger mode: resume = "pick up the first step whose work is not yet committed" (`git log --oneline` on `feat/user-collection` vs step titles). Head = `91a11da` (step 7); tree clean.
+- Steps 9–14 of `.plan/PLAN-ui.md` — commit-ledger mode: resume = "pick up the first step whose work is not yet committed" (`git log --oneline` on `feat/user-collection` vs step titles). Head = `c2241cf` (step 8); tree clean.
 
 ## Exact next step
-- Step 8 — `lib/userLists.ts`: "use server" createList / addCobbleToList ($addToSet + ensure list doc) / removeCobbleFromList ($pull); auth + strict ownership; revalidatePath('/user/collection') ×3. [NOT dispatched — new session dispatches this]
+- Step 9 — `components/UserCobbleList.tsx`: "use client" management UI — props {cobbles, lists}; per-cobble title Input + save → renameCobble, public checkbox → setCobblePublic, list assignment (existing lists + new-list Input → addCobbleToList auto-creates, remove → removeCobbleFromList); try/catch + AlertMessage error state; reuses CobbleList container pattern; tsc delta EMPTY. [NOT dispatched — parent dispatches this]
 
 ## Decisions & gotchas
 - Commits `step N: <title>` on `feat/user-collection`; never push; user owns branch operations.
@@ -38,7 +39,7 @@ Next.js 16 + Clerk + MongoDB + Sandpack code-editor site ("Cobbles"); phase: spl
 - limit(20) on user list; NO nav change this phase; delete UI not added this phase (deleteCobble only hardened).
 
 ## Environmental constraints
-- `tsc --noEmit` intermittently EXITS 2 while printing exactly the baseline errors (seen at step 1 + step 4; re-runs exit 1 with identical output). Trust the OUTPUT delta vs the 5 recorded residuals, NOT the exit code.
+- `tsc --noEmit` intermittently EXITS 2 while printing exactly the baseline errors (seen at steps 1, 4, 8; re-runs exit 1 with identical output). Trust the OUTPUT delta vs the 5 recorded residuals, NOT the exit code.
 - Shell: paths contain literal `(main)` — quote them (`"app/(main)/..."`); use `git -C` instead of `cd`.
 - `.plan/cobbles-context.md` is 261KB — grep sections, never read whole.
 
