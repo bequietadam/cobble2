@@ -4,7 +4,7 @@ Next.js 16 + Clerk + MongoDB + Sandpack code-editor site ("Cobbles"); phase: spl
 
 <!-- Parent-written only. Refresh cadence: every 3 steps after step 5 (5, 8, 11, 14…). -->
 
-> **GATE CLOSED — EXECUTION COMPLETE (2026-12-23):** branch `feat/user-collection` @ `3bbcfd9` (step 12) + docs commits; steps 1–14 all committed/recorded (step 13 = USER-ACTION backfill matched=4/modified=4, owner run against .env.local DB). Step-14 audit 9/9 PASS; final review 14/14 YES against actual files. The loop stops here (nothing beyond the gate). Deploy ⚠️-VERIFY items + one flagged security finding await the owner — see "Open for owner". Read `.plan/PLAN-ui.md` (header + Rules + Assumptions) and this file for the full ledger.
+> **GATE CLOSED — EXECUTION COMPLETE (2026-12-23):** branch `feat/user-collection` @ `1968915`; steps 1–14 all committed/recorded (step 13 = USER-ACTION backfill matched=4/modified=4, owner run against .env.local DB) + post-gate owner-approved step 15 (deleteCobble API hardening). Step-14 audit 9/9 PASS; final review 14/14 YES against actual files. The loop stops here (nothing beyond the gate without owner approval). The flagged security finding is RESOLVED; the deploy ⚠️-VERIFY backfill item remains — see "Open for owner". Read `.plan/PLAN-ui.md` (header + Rules + Assumptions) and this file for the full ledger.
 
 ## DONE
 - Plan set: `.plan/PLAN-ui.md` + CONTEXT-ui.md phase section (`e4905b0`); backfill-owner revision (`5a1f9e8`). Plan + all 16 assumptions approved by owner 2026-12-23.
@@ -24,12 +24,13 @@ Next.js 16 + Clerk + MongoDB + Sandpack code-editor site ("Cobbles"); phase: spl
 - Step 13 — USER-ACTION backfill (owner run 2026-12-23; no code commit by design): `node --env-file=.env.local scripts/backfill-public.js <clerkUserId>` → **matchedCount=4, modifiedCount=4** — all 4 legacy cobbles now isPublic:true + operator userId. ⚠️-VERIFY at deploy remains (production DB + real Clerk id + /cairn + owner collection re-check).
 - Step 14 — read-only end-state audit (no commit by design): 9/9 PASS — tsc delta EMPTY, all greps, 12 step commits in aa0054f..HEAD, diff scope clean (no embed/presets/constants), no next build.
 - Final review (read-only subagent): all 14 steps YES against actual files; 3 loose ends flagged → "Open for owner" below. FINAL GATE closed.
+- Step 15 — OUT-OF-PLAN (owner-approved 2026-12-23, post-gate): `pages/api/deleteCobble.js` hardened (`1968915`) — sync getAuth(req)→401; legacy $or ownership filter; 403 on matchedCount 0; mirrors editCobble.js (b767dd2); response shape unchanged. node --check OK; tsc delta EMPTY.
 
 ## NEXT
 - NONE — FINAL GATE closed 2026-12-23. The loop stops here (modes §7.6). Remaining items are owner/deploy-side: see "Open for owner".
 
 ## Open for owner (post-gate)
-- SECURITY (flagged by final review; pre-existing, outside phase scope): `pages/api/deleteCobble.js` deletes by `_id` with NO ownership check — any signed-in user can delete any cobble via that endpoint (proxy.ts gates sign-in only); the hardened `lib/deleteCobble.ts` is unwired. Owner decision pending: harden/remove now (out-of-plan, user-approved) or a later phase.
+- ~~SECURITY~~ RESOLVED (owner-approved 2026-12-23): `pages/api/deleteCobble.js` hardened in step 15 (`1968915`) — getAuth→401 + $or ownership filter + 403 on no match. No action remains.
 - Deploy ⚠️-VERIFY: re-run/confirm the backfill against PRODUCTION with a real Clerk id (step 13 ran against the owner's local .env.local DB); then re-check /cairn + owner collection there.
 - By design (not bugs): no nav link to /user/collection (direct-URL only); the legacy `$or:{$exists:false}` branch in editCobble/deleteCobble is effectively dead code post-backfill (all 4 docs owned) — harmless.
 
@@ -46,7 +47,7 @@ Next.js 16 + Clerk + MongoDB + Sandpack code-editor site ("Cobbles"); phase: spl
 - Legacy write paths (editCobble/deleteCobble) use `{_id, $or:[{userId},{userId:{$exists:false}}]}`; new user-page actions use strict `{_id, userId}`.
 - Read helpers (`getUserCobbles`/`getUserLists`) are plain modules — NOT `"use server"` (client-sent userId would be spoofable). Client never receives non-public docs (step 11 server-side filter).
 - limit(20) on user list; NO nav change this phase; delete UI not added this phase (deleteCobble only hardened).
-- FINAL GATE closed 2026-12-23 (review 14/14 YES). Nothing beyond the gate without explicit owner approval (out-of-plan protocol); the flagged `pages/api/deleteCobble.js` authz finding awaits an owner decision.
+- FINAL GATE closed 2026-12-23 (review 14/14 YES). Nothing beyond the gate without explicit owner approval (out-of-plan protocol); the flagged `pages/api/deleteCobble.js` authz finding was resolved post-gate by owner-approved step 15 (`1968915`).
 
 ## Environmental constraints
 - `tsc --noEmit` intermittently EXITS 2 while printing exactly the baseline errors (seen at steps 1, 4, 8, 9, 10, 11; re-runs exit 1 with identical output). Trust the OUTPUT delta vs the 5 recorded residuals, NOT the exit code.
