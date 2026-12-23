@@ -53,16 +53,20 @@
    Rejected alternative: `cobbles.lists` as list-`_id` references — needs a join to render names
    and rename propagation; list names are per-user and never rendered on the public page, so
    cross-user name collisions are harmless.
-4. **Existing cobbles have no owner.** Backfill (steps 12–13) sets `isPublic: true` ONLY; `userId`
-   stays unassigned — known limitation: legacy cobbles never appear in any user's collection page.
-   Rejected alternative: assigning a default owner — no owner identity is available, and
-   `.plan/cobbles-context.md:3042` defers owner-backfill until the site opens to more users;
-   claim/migration paths are out of scope.
+4. **Backfill assigns the operator as owner** (owner decision 2026-12-23 — supersedes the earlier
+   "legacy cobbles have no owner" stance). Backfill (steps 12–13) sets BOTH `isPublic: true` AND
+   `userId` (the operator's Clerk user id, supplied at run time as a required script argument:
+   `node scripts/backfill-public.js <clerkUserId>`; a non-empty-string check on the argument is
+   enough). Rejected alternative: ownerless backfill — owner decision 2026-12-23: all existing
+   cobbles become the operator's. New limitation: the operator must supply a real, existing Clerk
+   user id (⚠️-VERIFY at run time). Interaction note: after the backfill, legacy docs HAVE owners;
+   the assumption-(5) `$or: [{ userId }, { userId: { $exists: false } }]` legacy filter stays
+   UNCHANGED (still needed for docs unowned at that moment; harmless afterwards).
 5. **Ownership filter on the legacy write paths** (`editCobble`, `deleteCobble`):
    `{ _id, $or: [{ userId }, { userId: { $exists: false } }] }` — owned docs require a userId
    match; legacy docs (no userId) keep today's behavior (any signed-in user) instead of becoming
    permanently uneditable. Rejected alternative: strict `{ _id, userId }` matching — would silently
-   break edit/delete of every legacy doc until an owner is assigned (no owner exists, assumption 4).
+   break edit/delete of every legacy doc until an owner is assigned (unowned pre-backfill, assumption 4).
    The NEW user-page actions (step 7/8) operate only on the user's OWN cobbles, so they use strict
    `{ _id, userId }` matching.
 6. **Auth gate shape:** `auth()` from `@clerk/nextjs/server` in the RSC page +
@@ -237,24 +241,30 @@
 - **Verify:** `node_modules/.bin/tsc --noEmit`
 - **Type:** IMPLEMENT
 
-## Step 12 — backfill script: set isPublic:true on existing cobbles
-- **Goal:** one-time migration making all legacy cobbles public (ownership stays unassigned).
+## Step 12 — backfill script: set isPublic:true + assign owner userId on existing cobbles
+- **Goal:** one-time migration making all legacy cobbles public AND owned by the operator.
 - **Reads:** `lib/mongodb.ts`
 - **Writes:** `scripts/backfill-public.js`
-- **Acceptance:** standalone Node script; connects via `MONGODB_URI`;
-  `db("cobble").collection("cobbles").updateMany({}, { $set: { isPublic: true } })`; logs
-  matched/modified counts; does NOT touch userId; tsc delta EMPTY.
+- **Acceptance:** standalone Node script; connects via `MONGODB_URI`; takes a required CLI argument
+  `process.argv[2]` (the operator's Clerk userId) and exits with an error message if it is not a
+  non-empty string;
+  `db("cobble").collection("cobbles").updateMany({ userId: { $exists: false } }, { $set: { isPublic: true, userId } })`;
+  logs matched/modified counts; idempotent — never overwrites docs that already have a userId;
+  tsc delta EMPTY.
 - **Verify:** `node_modules/.bin/tsc --noEmit`
 - **Type:** IMPLEMENT
 
 ## Step 13 — run the backfill against the target database ⚠️-VERIFY (deploy-time)
-- **Goal:** legacy cobbles become public so the filtered `/cairn` (step 11) is not empty.
+- **Goal:** legacy cobbles become public and owned by the operator, so the filtered `/cairn`
+  (step 11) is not empty and the legacy cobbles appear in the operator's `/user/collection`.
 - **Reads:** —
 - **Writes:** — (no repo file changes)
-- **Acceptance:** USER-ACTION: run `node scripts/backfill-public.js` against the intended DB and
-  collect the logged matched/modified counts; `modifiedCount` should equal the pre-existing cobble
-  count. The loop pauses here; results are recorded, never faked. ⚠️-VERIFY at deploy: confirm the
-  script ran against the production database and `/cairn` still lists the legacy cobbles.
+- **Acceptance:** USER-ACTION: run `node scripts/backfill-public.js <myClerkUserId>` (the operator's
+  own real Clerk user id) against the intended DB and record the logged matched/modified counts;
+  `modifiedCount` should equal the pre-existing cobble count. Then verify the legacy cobbles appear
+  in the operator's `/user/collection`. The loop pauses here; results are recorded, never faked.
+  ⚠️-VERIFY at deploy: confirm the script ran against the production database with a real existing
+  Clerk user id, `/cairn` still lists the legacy cobbles, and they show in the owner's collection.
 - **Type:** USER-ACTION
 
 ## Step 14 — final verification (no writes)
