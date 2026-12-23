@@ -4,7 +4,7 @@ Next.js 16 + Clerk + MongoDB + Sandpack code-editor site ("Cobbles"); phase: spl
 
 <!-- Parent-written only. Refresh cadence: every 3 steps after step 5 (5, 8, 11, 14…). -->
 
-> **RESUME HERE (mid-run refresh @ step 9, 2026-12-23):** branch `feat/user-collection` @ `cd0b1b7` (step 9 done, tree clean). Next = **step 10** (`app/(main)/user/collection/page.tsx`). Read `.plan/PLAN-ui.md` (header + Rules + "## Step 10" + Assumptions/Cross-step notes) and `.plan/CONTEXT-ui.md` phase section first. Owner knob: **run all remaining steps without pausing; stop only on BLOCKED, unexpected results, owner-decision points, or the USER-ACTION backfill (step 13).** Per-step commits `step N: <title>`; tsc-delta-vs-baseline must stay EMPTY. Then continue steps 11–14, final review, FINAL GATE.
+> **RESUME HERE (cadence refresh @ step 11, 2026-12-23):** branch `feat/user-collection` @ `c0c5ce7` (step 11 done, tree clean). Next = **step 12** (`scripts/backfill-public.js`). Read `.plan/PLAN-ui.md` (header + Rules + "## Step 12" + Assumptions/Cross-step notes) and `.plan/CONTEXT-ui.md` phase section first. Owner knob: **run all remaining steps without pausing; stop only on BLOCKED, unexpected results, owner-decision points, or the USER-ACTION backfill (step 13).** Per-step commits `step N: <title>`; tsc-delta-vs-baseline must stay EMPTY. Then step 13 PAUSES for the owner (USER-ACTION run), then step 14, final review, FINAL GATE.
 
 ## DONE
 - Plan set: `.plan/PLAN-ui.md` + CONTEXT-ui.md phase section (`e4905b0`); backfill-owner revision (`5a1f9e8`). Plan + all 16 assumptions approved by owner 2026-12-23.
@@ -18,12 +18,14 @@ Next.js 16 + Clerk + MongoDB + Sandpack code-editor site ("Cobbles"); phase: spl
 - Step 7 — `lib/updateCobble.ts` (`91a11da`): "use server" renameCobble + setCobblePublic; await auth() + throw; STRICT {_id, userId}; revalidatePath('/user/collection' ×2, '/cairn' ×1). Incident: runtime reported the step agent "failed" but it HAD completed — git-verified per failed-after-report protocol; no retry dispatched, no double work.
 - Step 8 — `lib/userLists.ts` (`c2241cf`): "use server" createList / addCobbleToList ($addToSet + upsert-ensure lists doc via $setOnInsert) / removeCobbleFromList ($pull); auth + strict {_id, userId}; revalidatePath('/user/collection') ×3. Driver-6.20.0 `$pull` typing gap → update doc typed `Record<string, any>` (wire format unchanged); decision appended to CONTEXT-ui.md.
 - Step 9 — `components/UserCobbleList.tsx` (`cd0b1b7`): "use client" mgmt UI; props {cobbles: CobbleServer[], lists: string[]}; rename Input→renameCobble, native checkbox→setCobblePublic, list select + new-list Input→addCobbleToList, per-list remove→removeCobbleFromList; try/catch + per-card AlertMessage; CobbleList container/grid pattern. Decisions (CONTEXT-ui.md): native checkbox/select (no repo UI piece added); no useEffect prop-sync (revalidate can't clobber in-flight edits); no delete UI (locked).
+- Step 10 — `app/(main)/user/collection/page.tsx` (`ce389ed`): RSC auth gate — auth() from '@clerk/nextjs/server' (repo pattern won over kickoff hint; noted CONTEXT-ui.md) → redirect('/sign-in'); getUserCobbles+getUserLists JSON deep-copied (cairn pattern); listsDocs→string[] names; empty-state <p>; renders <UserCobbleList />.
+- Step 11 — `lib/getCobbles.ts` (`c0c5ce7`): find({}) → find({ isPublic: true }) (limit 20 kept); server-side only — greps confirm no client-side isPublic filtering (.filter+isPublic = 0 matches). Transient: /cairn empty-ish until step-13 backfill (by design).
 
 ## NEXT
-- Steps 10–14 of `.plan/PLAN-ui.md` — commit-ledger mode: resume = "pick up the first step whose work is not yet committed" (`git log --oneline` on `feat/user-collection` vs step titles). Head = `cd0b1b7` (step 9); tree clean.
+- Steps 12–14 of `.plan/PLAN-ui.md` — commit-ledger mode: resume = "pick up the first step whose work is not yet committed" (`git log --oneline` on `feat/user-collection` vs step titles). Head = `c0c5ce7` (step 11); tree clean. Step 13 is USER-ACTION (pause for owner).
 
 ## Exact next step
-- Step 10 — `app/(main)/user/collection/page.tsx` (RSC): await auth() → redirect('/sign-in') if no userId; getUserCobbles(userId) + getUserLists(userId) JSON deep-copied (cairn pattern); render <UserCobbleList cobbles lists />; empty-state <p>; tsc delta EMPTY. [NOT dispatched — parent dispatches this]
+- Step 12 — `scripts/backfill-public.js`: standalone Node script; connects via MONGODB_URI; required CLI arg process.argv[2] = operator Clerk userId (error+exit if not a non-empty string); `updateMany({userId:{$exists:false}}, {$set:{isPublic:true, userId}})`; logs matched/modified counts; idempotent (never overwrites docs that already have a userId); tsc delta EMPTY. The script is WRITTEN but NOT RUN in this step — running it is step 13 (USER-ACTION). [NOT dispatched — parent dispatches this]
 
 ## Decisions & gotchas
 - Commits `step N: <title>` on `feat/user-collection`; never push; user owns branch operations.
@@ -40,7 +42,7 @@ Next.js 16 + Clerk + MongoDB + Sandpack code-editor site ("Cobbles"); phase: spl
 - limit(20) on user list; NO nav change this phase; delete UI not added this phase (deleteCobble only hardened).
 
 ## Environmental constraints
-- `tsc --noEmit` intermittently EXITS 2 while printing exactly the baseline errors (seen at steps 1, 4, 8; re-runs exit 1 with identical output). Trust the OUTPUT delta vs the 5 recorded residuals, NOT the exit code.
+- `tsc --noEmit` intermittently EXITS 2 while printing exactly the baseline errors (seen at steps 1, 4, 8, 9, 10, 11; re-runs exit 1 with identical output). Trust the OUTPUT delta vs the 5 recorded residuals, NOT the exit code.
 - Shell: paths contain literal `(main)` — quote them (`"app/(main)/..."`); use `git -C` instead of `cd`.
 - `.plan/cobbles-context.md` is 261KB — grep sections, never read whole.
 
