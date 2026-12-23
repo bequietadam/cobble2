@@ -8,6 +8,7 @@ import SandPreview from './SandPreview';
 import UserCobbleHoverCard from './UserCobbleHoverCard';
 import { renameCobble, setCobblePublic } from '@lib/updateCobble';
 import { addCobbleToList, removeCobbleFromList } from '@lib/userLists';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 type UserCobbleListProps = {
@@ -32,6 +33,23 @@ export default function UserCobbleList({ cobbles, lists }: UserCobbleListProps) 
 
   return (
     <>
+      {cobbles.length === 0 && (
+        <div className="p-4 flex-1 min-h-0 w-full flex items-center justify-center">
+          <div className="rounded-2xl bg-white/5 border border-white/10 px-6 py-5 text-center text-sm text-white/80">
+            <p className="font-semibold text-white">No cobbles yet</p>
+            <p className="mt-1">
+              Create one in the{' '}
+              <Link
+                href="/editor"
+                className="font-medium text-white underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                editor
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+      )}
       {cobbles.length > 0 && (
         <motion.div
           variants={containerVariants}

@@ -89,7 +89,7 @@ export default function UserCobbleHoverCard({ cobble, actions, onDeleted }: User
   };
 
   return (
-    <div className="absolute inset-0 z-10 flex flex-col justify-end gap-2 bg-[#000000b3] p-3 opacity-0 transition-opacity duration-200 pointer-events-none group-hover:opacity-100 focus-within:opacity-100 group-hover:pointer-events-auto focus-within:pointer-events-auto">
+    <div className="absolute inset-0 z-10 flex flex-col justify-end gap-2 bg-[#000000e6] p-3 opacity-0 transition-opacity duration-200 pointer-events-none group-hover:opacity-100 focus-within:opacity-100 group-hover:pointer-events-auto focus-within:pointer-events-auto">
       <h4 className="truncate min-w-0 text-sm font-semibold text-white" title={cobble.title}>
         {cobble.title}
       </h4>

@@ -157,12 +157,6 @@ button:disabled:active {
   left: 34px;
 }
 
-#container {
-  transition-property: opacity, filter;
-  transition-timing-function: ease-in-out;
-  transition-duration: 250ms;
-}
-
 /* Dropdown */
 .dropdown {
   position: relative;
