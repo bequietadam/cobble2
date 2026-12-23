@@ -1,11 +1,9 @@
 "use client"
-import { Button, Card, Chip } from "@components/ui";
+import { Card, Chip } from "@components/ui";
 import SandPreview from './SandPreview';
 import { CobbleServer } from './SandEditorLoaded';
 import { motion, Variants } from 'motion/react';
 import Link from 'next/link';
-import { useUser } from '@clerk/nextjs';
-import deleteCobble from '@lib/deleteCobble';
 
 type CobbleListProps = {
   cobbles?: CobbleServer[];
@@ -13,13 +11,6 @@ type CobbleListProps = {
 
 
 export default function CobbleList({ cobbles }: CobbleListProps) {
-  const { user, isLoaded } = useUser();
-
-  const onClickDeleteCobble = async (id: string) => {
-    await deleteCobble(id)
-  }
-
-
   const containerVariants: Variants = {
     init: {
       opacity: 0,
@@ -66,38 +57,12 @@ export default function CobbleList({ cobbles }: CobbleListProps) {
                   >
 
 
-                    {(!!isLoaded && !!user) ?
-
-                      <>
-                        <div className='flex w-full justify-between items-start pb-3'>
-                          <h4 className="text-white/50 drop-shadow-xs mr-1">{cobble.title}</h4>
-                          <Chip>
-                            {cobble.preset}
-                          </Chip>
-                        </div>
-                        <Button
-                          className="px-4 w-full mt-auto"
-                          color="danger"
-                          onClick={() => onClickDeleteCobble(cobble._id)}
-                        >delete</Button>
-                        <Link
-                          className="w-full mt-3"
-                          href={'/editor/' + cobble._id}
-                        >
-                          <Button
-                            className="px-4 w-full"
-                            color="primary"
-                          >open</Button>
-                        </Link>
-                      </> :
-
-                      <Link href={'/editor/' + cobble._id} className='flex w-full justify-between items-start'>
-                        <h4 className="text-white/50 drop-shadow-xs mr-1">{cobble.title}</h4>
-                        <Chip>
-                          {cobble.preset}
-                        </Chip>
-                      </Link>
-                    }
+                    <Link href={'/editor/' + cobble._id} className='flex w-full justify-between items-start'>
+                      <h4 className="text-white/50 drop-shadow-xs mr-1">{cobble.title}</h4>
+                      <Chip>
+                        {cobble.preset}
+                      </Chip>
+                    </Link>
                   </motion.div>
 
 
