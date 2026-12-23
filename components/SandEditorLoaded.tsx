@@ -30,9 +30,18 @@ export type Cobble = {
   files: {};
   activeFile?: string;
   resizeValue: number;
+  userId?: string;
+  isPublic?: boolean;
+  lists?: string[];
 }
 export type CobbleServer = Cobble & {
   _id: string;
+}
+// post-JSON-copy shape of a lists-collection doc (all consumers JSON deep-copy)
+export type ListDoc = {
+  _id: string;
+  userId: string;
+  name: string;
 }
 const toolVariants: Variants = {
   init: {
