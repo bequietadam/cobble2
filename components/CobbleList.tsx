@@ -40,12 +40,12 @@ export default function CobbleList({ cobbles }: CobbleListProps) {
               <motion.div
                 custom={id}
                 key={id + cobble.title}
-                className="w-full"
+                className="relative w-full"
               >
                 <Card>
 
                   <motion.div
-                    className="flex wrap flex-col justify-between items-start rounded-2xl py-2 px-4 m-1.5 w-full absolute bottom-0 z-10 bg-linear-to-r to-black backdrop-blur-sm"
+                    className="flex wrap flex-col justify-between items-start rounded-2xl py-2 px-4 m-1.5 w-full min-h-0 absolute bottom-0 z-10 bg-linear-to-r to-black backdrop-blur-sm"
                     style={{
                       width: 'calc(100% - 12px)',
                     }}
@@ -58,10 +58,12 @@ export default function CobbleList({ cobbles }: CobbleListProps) {
 
 
                     <Link href={'/editor/' + cobble._id} className='flex w-full justify-between items-start'>
-                      <h4 className="text-white/50 drop-shadow-xs mr-1">{cobble.title}</h4>
-                      <Chip>
-                        {cobble.preset}
-                      </Chip>
+                      <h4 className="text-white/50 drop-shadow-xs mr-1 truncate min-w-0">{cobble.title}</h4>
+                      <span className="shrink-0">
+                        <Chip>
+                          {cobble.preset}
+                        </Chip>
+                      </span>
                     </Link>
                   </motion.div>
 
