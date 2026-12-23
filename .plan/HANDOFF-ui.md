@@ -4,7 +4,7 @@ Next.js 16 + Clerk + MongoDB + Sandpack code-editor site ("Cobbles"); phase: spl
 
 <!-- Parent-written only. Refresh cadence: every 3 steps after step 5 (5, 8, 11, 14…). -->
 
-> **RESUME HERE (PAUSED @ step 13 USER-ACTION, 2026-12-23):** branch `feat/user-collection` @ `3bbcfd9` (step 12 done, tree clean). Loop PAUSED: step 13 is USER-ACTION — owner runs `node scripts/backfill-public.js <clerkUserId>` (MONGODB_URI required, e.g. `node --env-file=.env.local scripts/backfill-public.js <id>` on Node 24) against the intended DB and reports matched/modified counts. After the owner reports: record step 13 DONE, then step 14 (final verification, no writes), final review, FINAL GATE. Read `.plan/PLAN-ui.md` (header + Rules + "## Step 13"/"## Step 14" + Assumptions/Cross-step notes) and `.plan/CONTEXT-ui.md` phase section first. Owner knob: run remaining steps without pausing; stop only on BLOCKED, unexpected results, or owner-decision points.
+> **RESUME HERE (step 13 DONE, 2026-12-23):** branch `feat/user-collection` @ `3bbcfd9` + HANDOFF docs commits (step 13 = USER-ACTION, no code commit by design). Backfill ran against the owner's .env.local DB: **matchedCount=4, modifiedCount=4** — all 4 legacy cobbles now public + operator-owned. Next = **step 14** (final verification, no writes — read-only). Then: cadence-14 HANDOFF refresh → final review subagent → FINAL GATE (parent closes). Read `.plan/PLAN-ui.md` (header + Rules + "## Step 14" + Assumptions/Cross-step notes) and `.plan/CONTEXT-ui.md` phase section first. Owner knob: run remaining steps without pausing; stop only on BLOCKED, unexpected results, or owner-decision points.
 
 ## DONE
 - Plan set: `.plan/PLAN-ui.md` + CONTEXT-ui.md phase section (`e4905b0`); backfill-owner revision (`5a1f9e8`). Plan + all 16 assumptions approved by owner 2026-12-23.
@@ -21,12 +21,13 @@ Next.js 16 + Clerk + MongoDB + Sandpack code-editor site ("Cobbles"); phase: spl
 - Step 10 — `app/(main)/user/collection/page.tsx` (`ce389ed`): RSC auth gate — auth() from '@clerk/nextjs/server' (repo pattern won over kickoff hint; noted CONTEXT-ui.md) → redirect('/sign-in'); getUserCobbles+getUserLists JSON deep-copied (cairn pattern); listsDocs→string[] names; empty-state <p>; renders <UserCobbleList />.
 - Step 11 — `lib/getCobbles.ts` (`c0c5ce7`): find({}) → find({ isPublic: true }) (limit 20 kept); server-side only — greps confirm no client-side isPublic filtering (.filter+isPublic = 0 matches). Transient: /cairn empty-ish until step-13 backfill (by design).
 - Step 12 — `scripts/backfill-public.js` (`3bbcfd9`): CommonJS one-time migration; argv[2] Clerk userId validated FIRST (error+exit if not non-empty string), then MONGODB_URI guard (no dotenv; mirrors lib/mongodb.ts direct-env read); updateMany({userId:{$exists:false}},{$set:{isPublic:true,userId}}) on db('cobble').collection('cobbles'); logs matched/modified; idempotent via the filter. Script NOT run against any DB (that is step 13 USER-ACTION).
+- Step 13 — USER-ACTION backfill (owner run 2026-12-23; no code commit by design): `node --env-file=.env.local scripts/backfill-public.js <clerkUserId>` → **matchedCount=4, modifiedCount=4** — all 4 legacy cobbles now isPublic:true + operator userId. ⚠️-VERIFY at deploy remains (production DB + real Clerk id + /cairn + owner collection re-check).
 
 ## NEXT
-- Step 13 (USER-ACTION — PAUSED, awaiting owner run + counts) → step 14 (final verification) of `.plan/PLAN-ui.md` — commit-ledger mode: resume = "pick up the first step whose work is not yet committed". Head = `3bbcfd9` (step 12); tree clean.
+- Step 14 (final verification, no writes) of `.plan/PLAN-ui.md`, then cadence-14 HANDOFF refresh → final review subagent → FINAL GATE. Head = `3bbcfd9` (step 12; step 13 recorded in this HANDOFF); tree clean.
 
 ## Exact next step
-- Step 13 — USER-ACTION (paused): owner runs `node scripts/backfill-public.js <realClerkUserId>` (MONGODB_URI required — e.g. `node --env-file=.env.local scripts/backfill-public.js <id>` on Node 24) against the intended DB; record logged matched/modified counts (modifiedCount should equal the pre-existing cobble count); then verify legacy cobbles appear in the owner's `/user/collection`. ⚠️-VERIFY at deploy. [Awaiting owner — do NOT dispatch a subagent for this]
+- Step 14 — read-only verifier (RESEARCH type, no writes, no commits): tsc delta EMPTY + the plan's grep checks + `git log`/`git diff aa0054f..HEAD` scope audit. [NOT dispatched — parent dispatches this]
 
 ## Decisions & gotchas
 - Commits `step N: <title>` on `feat/user-collection`; never push; user owns branch operations.
