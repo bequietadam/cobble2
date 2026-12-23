@@ -8,6 +8,7 @@ import SandPreview from './SandPreview';
 import UserCobbleHoverCard from './UserCobbleHoverCard';
 import { renameCobble, setCobblePublic } from '@lib/updateCobble';
 import { addCobbleToList, removeCobbleFromList } from '@lib/userLists';
+import { useRouter } from 'next/navigation';
 
 type UserCobbleListProps = {
   cobbles: CobbleServer[];
@@ -108,7 +109,10 @@ function CobbleManageCard({ cobble, lists }: { cobble: CobbleServer; lists: stri
 
       <div className="relative w-full">
         <SandPreview cobble={cobble} />
-        <UserCobbleHoverCard cobble={cobble} />
+        <UserCobbleHoverCard
+          cobble={cobble}
+          actions={<OverlayAddToList cobble={cobble} lists={lists} />}
+        />
       </div>
 
       <div className="p-4 flex flex-col gap-3">
@@ -192,5 +196,80 @@ function CobbleManageCard({ cobble, lists }: { cobble: CobbleServer; lists: stri
       </div>
 
     </Card>
+  );
+}
+
+function OverlayAddToList({ cobble, lists }: { cobble: CobbleServer; lists: string[] }) {
+  const router = useRouter();
+  const [selectedList, setSelectedList] = useState('');
+  const [newListName, setNewListName] = useState('');
+  const [pending, setPending] = useState<'' | 'add' | 'create'>('');
+  const [error, setError] = useState('');
+
+  const handleAdd = async (kind: 'add' | 'create', name: string) => {
+    const trimmed = name.trim();
+    if (!trimmed || pending !== '') return;
+    setError('');
+    setPending(kind);
+    try {
+      await addCobbleToList(cobble._id, trimmed);
+      setSelectedList('');
+      setNewListName('');
+      router.refresh();
+    } catch (e) {
+      setError(errorMessage(e, 'Failed to add cobble to list'));
+    } finally {
+      setPending('');
+    }
+  };
+
+  return (
+    <>
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label={`Add ${cobble.title} to a list`}>
+        <select
+          aria-label={`Select a list to add ${cobble.title} to`}
+          disabled={pending !== ''}
+          value={selectedList}
+          onChange={(e) => setSelectedList(e.target.value)}
+          className="rounded-lg bg-black/30 border border-white/10 px-2 py-1 text-sm text-white disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <option value="">Select a list…</option>
+          {lists.map((name) => (
+            <option key={name} value={name}>{name}</option>
+          ))}
+        </select>
+        <button
+          type="button"
+          aria-label={`Add ${cobble.title} to the selected list`}
+          disabled={pending !== '' || selectedList === ''}
+          onClick={() => handleAdd('add', selectedList)}
+          className="rounded-lg border border-white/30 bg-white/10 px-3 py-1 text-sm font-medium text-white hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          {pending === 'add' ? 'Adding…' : 'Add'}
+        </button>
+        <label className="flex items-center gap-2 text-sm text-white">
+          <span className="sr-only">{`New list name to create for ${cobble.title}`}</span>
+          <Input
+            placeholder="New list name"
+            value={newListName}
+            onChange={setNewListName}
+          />
+        </label>
+        <button
+          type="button"
+          aria-label={`Create a new list and add ${cobble.title} to it`}
+          disabled={pending !== '' || newListName.trim() === ''}
+          onClick={() => handleAdd('create', newListName)}
+          className="rounded-lg border border-white/30 bg-white/10 px-3 py-1 text-sm font-medium text-white hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          {pending === 'create' ? 'Adding…' : 'Create &amp; add'}
+        </button>
+      </div>
+      {!!error && (
+        <div className="w-full">
+          <AlertMessage type="error" message={error} />
+        </div>
+      )}
+    </>
   );
 }
