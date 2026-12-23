@@ -6,7 +6,6 @@ import presets from '@constants/presets';
 import PresetDropdown, { Preset } from '@components/PresetDropdown';
 import { Option } from '@components/ui/Dropdown';
 import { AnimatePresence, Variants, motion } from 'motion/react';
-import useWindowSize from '@hooks/useWindowSize';
 import { useUser } from '@clerk/nextjs';
 import AlertMessage from './AlertMessage';
 import ResizablePanel from './ResizablePanel';
@@ -56,7 +55,6 @@ const SandLayout = ({ onChangePreset, preset }: SandLayoutProps) => {
   const { files, addFile, activeFile, deleteFile, lazyAnchorRef, openFile, runSandpack, status, updateFile, updateCurrentFile, visibleFiles } = sandpack;
 
   const { width } = useDocumentClientSize();
-  const { height } = useWindowSize();
   const minWidth = 200; // width of the fileExplorer
   const maxWidth = width - 32 - (minWidth * 2);
   const [initWidth, setInitWidth] = useState((width - minWidth - 32) / 2)
@@ -136,9 +134,6 @@ const SandLayout = ({ onChangePreset, preset }: SandLayoutProps) => {
   }
 
 
-  const sandpackComponentHeight = !!height ? width <= 540 ? (height - 238) / 2 : width <= 768 ? (height - 194) / 2 : (height - 148) : 0;
-
-
   return (
     <>
       <div ref={lazyAnchorRef}>
@@ -146,7 +141,7 @@ const SandLayout = ({ onChangePreset, preset }: SandLayoutProps) => {
           {error ? <AlertMessage type="error" message={error} /> : null}
           {message ? <AlertMessage message={message} /> : null}
         </AnimatePresence>
-        <div className="flex flex-wrap">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="flex w-full shrink md:pr-6 md:w-56 md:grow md:max-w-xs items-center">
             <Input
               value={title}
@@ -162,8 +157,8 @@ const SandLayout = ({ onChangePreset, preset }: SandLayoutProps) => {
               }
             />
           </div>
-          <div className="flex flex-wrap items-center justify-start sm:justify-end pt-3 md:pt-0 w-full md:w-auto md:ml-auto">
-            <div className="w-full xs:w-auto h-8 shrink grow md:grow-0 md:w-56 pt-3 md:pt-0 relative">
+          <div className="flex flex-wrap items-center justify-start sm:justify-end w-full md:w-auto md:ml-auto">
+            <div className="w-full xs:w-auto h-8 shrink grow md:grow-0 md:w-56 relative">
               <AnimatePresence initial={false} >
                 <motion.div
                   className="w-full absolute top-0 right-0"
@@ -193,64 +188,47 @@ const SandLayout = ({ onChangePreset, preset }: SandLayoutProps) => {
               </AnimatePresence>
             </div>
             <Button
-              className="ml-0 xs:ml-3 mt-3 xs:mt-0 px-6 w-32"
+              className="ml-0 xs:ml-3 px-6 w-32 shrink-0"
               color="default"
               onClick={showNewFileInput ? saveNewFile : addNewFile}
             >{showNewFileInput ? 'save new file' : 'add new file'}</Button>
             <PresetDropdown
-              className="ml-auto  sm:ml-6 mt-3 sm:mt-0 w-28 flex flex-col w-auto xs:w-full sm:w-28 items-end sm:items-stretch"
+              className="ml-auto sm:ml-6 w-44 shrink-0"
               onSelect={onChangePreset}
               selected={preset}
             />
           </div>
         </div>
       </div>
-      <div className="grow pt-3 flex flex-col relative">
+      <div className="flex-1 min-h-0 pt-3 flex flex-col relative">
         <SandpackLayout
           style={{
             borderRadius: '14px',
             borderWidth: 0,
+            height: '100%',
           }}
         >
-          {// height will always be undefined in SSR preventing hydration issues
-            !!height && width > 768 ?
-              <SandpackFileExplorer
-                style={{
-                  height: !!height ? sandpackComponentHeight : '100%',
-                  flexGrow: 0,
-                  width: minWidth,
-                }}
-              /> :
-              ''}
-          {// height will always be undefined in SSR preventing hydration issues
-            !!height && width > 768 ?
-              <ResizablePanel
-                initWidth={initWidth}
-                minWidth={minWidth}
-                maxWidth={maxWidth}
-                setResizeValue={setResizeValue}
-              >
-                <SandpackCodeEditor
-                  style={{
-                    height: !!height ? sandpackComponentHeight : '10px',
-                    minHeight: 0,
-                  }}
-                  showTabs={true}
-                  // closableTabs={true}
-                  showInlineErrors={true}
-                  showLineNumbers={true}
-                  wrapContent={true}
-
-                />
-              </ResizablePanel> :
+          {width > 768 ?
+            <SandpackFileExplorer
+              className="w-[200px] min-w-[200px] max-w-[380px]"
+              style={{
+                height: '100%',
+                flexGrow: 0,
+                minHeight: 0,
+              }}
+            /> :
+            ''}
+          {width > 768 ?
+            <ResizablePanel
+              initWidth={initWidth}
+              minWidth={minWidth}
+              maxWidth={maxWidth}
+              setResizeValue={setResizeValue}
+            >
               <SandpackCodeEditor
                 style={{
-                  height: !!height ? sandpackComponentHeight : '10px',
+                  height: '100%',
                   minHeight: 0,
-                  flexGrow: 1,
-                  flexShrink: 1,
-                  width: 'auto',
-                  minWidth: minWidth,
                 }}
                 showTabs={true}
                 // closableTabs={true}
@@ -259,11 +237,31 @@ const SandLayout = ({ onChangePreset, preset }: SandLayoutProps) => {
                 wrapContent={true}
 
               />
+            </ResizablePanel> :
+            <SandpackCodeEditor
+              style={{
+                height: '100%',
+                minHeight: 0,
+                flexGrow: 1,
+                flexShrink: 1,
+                width: 'auto',
+                minWidth: minWidth,
+              }}
+              showTabs={true}
+              // closableTabs={true}
+              showInlineErrors={true}
+              showLineNumbers={true}
+              wrapContent={true}
+
+            />
           }
           {/* <SandpackConsole /> */}
           <SandpackPreview
             style={{
-              height: !!height ? sandpackComponentHeight : '100%',
+              height: '100%',
+              flexGrow: 1,
+              minWidth: 0,
+              minHeight: 0,
             }}
             showOpenInCodeSandbox={false}
           // showRefreshButton={true}
@@ -316,6 +314,7 @@ export default function SandEditor() {
         display: 'flex',
         flexDirection: 'column',
         flexGrow: 1,
+        height: '100dvh',
         padding: 16,
       }}
       customSetup={{ dependencies: presets[preset].dependencies, devDependencies: presets[preset].devDependencies, entry: presets[preset].entry, environment: presets[preset].environment }}
