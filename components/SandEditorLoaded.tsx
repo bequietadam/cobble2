@@ -3,7 +3,7 @@ import React, { useCallback, useState } from 'react';
 import { Sandpack, SandpackCodeEditor, SandpackConsole, SandpackFileExplorer, SandpackFiles, SandpackLayout, SandpackPreview, SandpackProvider, useSandpack } from '@codesandbox/sandpack-react';
 import { nightOwl } from '@codesandbox/sandpack-themes';
 import presets from '@constants/presets';
-import { Preset } from '@components/PresetDropdown';
+import PresetDropdown, { Preset } from '@components/PresetDropdown';
 import { Option } from '@components/ui/Dropdown';
 import { Button, Input } from "./ui";
 import { AnimatePresence, Variants, motion } from 'motion/react';
@@ -213,6 +213,11 @@ const SandLayout = ({ cobble, onChangePreset, preset }: SandLayoutProps) => {
               color="default"
               onClick={showNewFileInput ? saveNewFile : addNewFile}
             >{showNewFileInput ? 'save new file' : 'add new file'}</Button>
+            <PresetDropdown
+              className="ml-auto sm:ml-6 w-44 shrink-0"
+              selected={preset}
+              disabled
+            />
           </div>
         </div>
       </div>

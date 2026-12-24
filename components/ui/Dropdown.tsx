@@ -11,6 +11,7 @@ export interface DropdownProps {
   selected?: Option | null;
   onSelect?: (option: Option) => void;
   className?: string;
+  disabled?: boolean;
 }
 
 const Dropdown = ({
@@ -19,6 +20,7 @@ const Dropdown = ({
   selected = null,
   onSelect,
   className = '',
+  disabled = false,
 }: DropdownProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -58,9 +60,11 @@ const Dropdown = ({
       <button
         type="button"
         className="dropdown-trigger"
-        aria-haspopup="listbox"
+        aria-haspopup={disabled ? undefined : 'listbox'}
         aria-expanded={isOpen}
-        onClick={() => setIsOpen((prev) => !prev)}
+        aria-disabled={disabled || undefined}
+        disabled={disabled}
+        onClick={disabled ? undefined : () => setIsOpen((prev) => !prev)}
       >
         <span className="dropdown-title">{title}</span>
         <span className="dropdown-value">
@@ -69,7 +73,7 @@ const Dropdown = ({
         <span className="dropdown-arrow" aria-hidden="true">▾</span>
       </button>
 
-      {isOpen && (
+      {!disabled && isOpen && (
         <ul className="dropdown-list" role="listbox" aria-label={title}>
           {options.map((option) => (
             <li

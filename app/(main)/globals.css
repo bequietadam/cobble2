@@ -219,6 +219,12 @@ button:disabled:active {
   outline-offset: 2px;
 }
 
+.dropdown-trigger:disabled,
+.dropdown-trigger[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .dropdown-title {
   flex: 0 1 auto;
   font-size: 0.65rem;

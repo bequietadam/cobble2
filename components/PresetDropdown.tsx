@@ -13,10 +13,11 @@ type PresetDropdownProps = {
   className?: string;
   onSelect?: (option: Option) => void;
   selected?: Preset
+  disabled?: boolean
 }
 
 
-const PresetDropdown = ({ className, onSelect = () => null, selected }: PresetDropdownProps) => {
+const PresetDropdown = ({ className, onSelect = () => null, selected, disabled = false }: PresetDropdownProps) => {
   const presetList = Object.keys(presets) as Preset[];
 
   const options = presetList.map((presetName, id) => {
@@ -34,6 +35,7 @@ const PresetDropdown = ({ className, onSelect = () => null, selected }: PresetDr
         options={options}
         selected={selectedOption}
         onSelect={onSelect}
+        disabled={disabled}
       />
     </div>
   )
