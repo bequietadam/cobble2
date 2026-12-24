@@ -158,7 +158,7 @@ const SandLayout = ({ onChangePreset, preset }: SandLayoutProps) => {
             />
           </div>
           <div className="flex flex-wrap items-center justify-start sm:justify-end w-full md:w-auto md:ml-auto">
-            <div className="w-full xs:w-auto h-8 shrink grow md:grow-0 md:w-56 relative">
+            <div className="w-full xs:w-auto h-10 shrink grow md:grow-0 md:w-56 relative">
               <AnimatePresence initial={false} >
                 <motion.div
                   className="w-full absolute top-0 right-0"

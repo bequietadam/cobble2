@@ -3,7 +3,7 @@ import React, { useCallback, useState } from 'react';
 import { Sandpack, SandpackCodeEditor, SandpackConsole, SandpackFileExplorer, SandpackFiles, SandpackLayout, SandpackPreview, SandpackProvider, useSandpack } from '@codesandbox/sandpack-react';
 import { nightOwl } from '@codesandbox/sandpack-themes';
 import presets from '@constants/presets';
-import PresetDropdown, { Preset } from '@components/PresetDropdown';
+import { Preset } from '@components/PresetDropdown';
 import { Option } from '@components/ui/Dropdown';
 import { Button, Input } from "./ui";
 import { AnimatePresence, Variants, motion } from 'motion/react';
@@ -170,7 +170,7 @@ const SandLayout = ({ cobble, onChangePreset, preset }: SandLayoutProps) => {
               onChange={(title: string) => setTitle(title)}
               endContent={
                 <Button
-                  className=""
+                  className="px-4"
                   color="primary"
                   onClick={saveCobble}
                   disabled={saved}
@@ -179,7 +179,7 @@ const SandLayout = ({ cobble, onChangePreset, preset }: SandLayoutProps) => {
             />
           </div>
           <div className="flex flex-wrap items-center justify-start sm:justify-end pt-3 md:pt-0 w-full md:w-auto md:ml-auto">
-            <div className="w-full xs:w-auto h-8 shrink grow md:grow-0 md:w-56 pt-3 md:pt-0 relative">
+            <div className="w-full xs:w-auto h-10 shrink grow md:grow-0 md:w-56 pt-3 md:pt-0 relative">
               <AnimatePresence initial={false} >
                 <motion.div
                   className="w-full absolute top-0 right-0"

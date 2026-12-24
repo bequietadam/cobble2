@@ -42,35 +42,31 @@ export default function CobbleList({ cobbles }: CobbleListProps) {
                 key={id + cobble.title}
                 className="relative w-full"
               >
-                <Card>
+                <Card className="relative rounded-[24px] overflow-hidden">
 
-                  <motion.div
-                    className="flex wrap flex-col justify-between items-start rounded-2xl py-2 px-4 m-1.5 w-full min-h-0 absolute bottom-0 z-10 bg-linear-to-r to-black backdrop-blur-sm"
-                    style={{
-                      width: 'calc(100% - 12px)',
-                    }}
-                    // whileHover={{
-                    //   height: '270px',
-                    //   // transition: { type: 'tween', duration: 0.25, }
-                    // }}
-                    layout
+                  <Link
+                    href={'/editor/' + cobble._id}
+                    aria-label={`Open ${cobble.title} in the editor`}
+                    className="badge-link block relative cursor-pointer"
                   >
 
+                    <SandPreview
+                      cobble={cobble}
+                    />
 
-                    <Link href={'/editor/' + cobble._id} className='flex w-full justify-between items-start'>
+                    <div
+                      className="absolute bottom-1.5 left-1.5 right-1.5 z-10 flex items-center justify-between gap-2 rounded-[24px] border border-white/10 bg-linear-to-r from-blue-700/50 to-blue-950/20 px-3 py-2 backdrop-blur-md transition-all duration-200 hover:from-blue-700 hover:to-blue-950"
+                    >
+
                       <h4 className="text-white/50 drop-shadow-xs mr-1 truncate min-w-0">{cobble.title}</h4>
                       <span className="shrink-0">
                         <Chip>
                           {cobble.preset}
                         </Chip>
                       </span>
-                    </Link>
-                  </motion.div>
+                    </div>
 
-
-                  <SandPreview
-                    cobble={cobble}
-                  />
+                  </Link>
 
                 </Card>
               </motion.div>

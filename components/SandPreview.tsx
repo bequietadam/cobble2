@@ -51,7 +51,7 @@ export default function SandPreview({ cobble, embed }: SandPreviewProps) {
   }
 
   return (
-    <div style={{ height: '240px', overflow: 'hidden', border: 'none' }}>
+    <div style={{ height: '240px', overflow: 'hidden', border: 'none', borderRadius: '24px' }}>
       <SandpackProvider
         customSetup={{
           dependencies: preset.dependencies,

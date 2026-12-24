@@ -10,7 +10,7 @@ export default function Navigation() {
 
 
   return (
-    <div className="h-12 w-full static p-4 bg-linear-to-r from-blue-700/50 to-blue-950/10 flex items-center">
+    <div className="h-12 static p-4 m-[2px_10px] rounded-[24px] bg-linear-to-r from-blue-700/50 to-blue-950/20 flex items-center">
       <ul className="flex justify-start grow gap-4">
         <li className='inline-block'>
           <TransitionLink href="/">Home</TransitionLink>
