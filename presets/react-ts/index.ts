@@ -1,38 +1,37 @@
-import { Preset } from '@presets'
-import apptsx from './files/App.p.tsx'
-import indextsx from './files/index.p.tsx'
-import packagejson from './files/package.p.json'
-import indexhtml from './files/public/index.p.html'
-import stylescss from './files/styles.pcss'
-import tsconfigjson from './files/tsconfig.p.json'
-
-
+import { payload } from './registry'
 
 const files = {
   "/App.tsx": {
-    code: apptsx
+    code: payload["/App.tsx"],
   },
   "/index.tsx": {
-    code: indextsx
-  },
-  "/package.json": {
-    code: packagejson
+    code: payload["/index.tsx"],
   },
   "/public/index.html": {
-    code: indexhtml
+    code: payload["/public/index.html"],
   },
   "/styles.css": {
-    code: stylescss
+    code: payload["/styles.css"],
   },
   "/tsconfig.json": {
-    code: tsconfigjson
+    code: payload["/tsconfig.json"],
   },
-};
+}
 
-
-const reactTs: Preset = {
+const reactTs = {
   template: "react-ts",
-  dependencies: {},
+  environment: "create-react-app-typescript",
+  entry: "/index.tsx",
+  dependencies: {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-scripts": "^4.0.0",
+  },
+  devDependencies: {
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "typescript": "^4.0.0",
+  },
   externalResources: ["https://cdn.tailwindcss.com"],
   files: files,
 }

@@ -1,33 +1,29 @@
-import appjsx  from './files/App.p.jsx' 
-import indexjsx from './files/index.p.jsx'
-import packagejson from './files/package.p.json'
-import indexhtml from './files/public/index.p.html'
-import stylescss from './files/styles.pcss'
-import { Preset } from '@presets/index.js'
-
+import { payload } from './registry'
 
 const files = {
-  "/App.jsx": {
-    code: appjsx
+  "/App.js": {
+    code: payload["/App.js"],
   },
   "/index.js": {
-    code: indexjsx
-  },
-  "/package.json": {
-    code: packagejson
+    code: payload["/index.js"],
   },
   "/public/index.html": {
-    code: indexhtml
+    code: payload["/public/index.html"],
   },
   "/styles.css": {
-    code: stylescss
+    code: payload["/styles.css"],
   },
 }
 
-
-const react: Preset = {
+const react = {
   template: "react",
-  dependencies: {},
+  environment: "create-react-app",
+  entry: "/index.js",
+  dependencies: {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-scripts": "^5.0.0",
+  },
   externalResources: ["https://cdn.tailwindcss.com"],
   files: files,
 }
