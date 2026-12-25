@@ -2,7 +2,7 @@
 import React, { useCallback, useState } from 'react';
 import { Sandpack, SandpackCodeEditor, SandpackConsole, SandpackFileExplorer, SandpackFiles, SandpackLayout, SandpackPreview, SandpackProvider, useSandpack } from '@codesandbox/sandpack-react';
 import { nightOwl } from '@codesandbox/sandpack-themes';
-import presets from '@constants/presets';
+import presets from '@presets';
 import PresetDropdown, { Preset } from '@components/PresetDropdown';
 import { Option } from '@components/ui/Dropdown';
 import { Button, Input } from "./ui";

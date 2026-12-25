@@ -2,7 +2,7 @@
 import { SandpackFiles, SandpackLayout, SandpackPreview, SandpackProvider } from '@codesandbox/sandpack-react';
 import React from 'react';
 import { CobbleServer } from './SandEditorLoaded';
-import presets from '@constants/presets';
+import presets from '@presets';
 
 
 type SandPreviewProps = {

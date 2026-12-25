@@ -1,5 +1,5 @@
 import React from 'react';
-import presets from '@constants/presets';
+import presets from '@presets';
 import { Dropdown } from './ui';
 import { Option } from './ui/Dropdown';
 

@@ -2,7 +2,7 @@
 import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import { SandpackCodeEditor, SandpackConsole, SandpackFile, SandpackFileExplorer, SandpackFiles, SandpackLayout, SandpackPreview, SandpackProvider, useSandpack } from '@codesandbox/sandpack-react';
 import { nightOwl } from '@codesandbox/sandpack-themes';
-import presets from '@constants/presets';
+import presets from '@presets';
 import PresetDropdown, { Preset } from '@components/PresetDropdown';
 import { Option } from '@components/ui/Dropdown';
 import { AnimatePresence, Variants, motion } from 'motion/react';
