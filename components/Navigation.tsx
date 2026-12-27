@@ -21,6 +21,11 @@ export default function Navigation() {
         <li className='inline-block ml-2'>
           <TransitionLink href="/cairn">Collection</TransitionLink>
         </li>
+        {!!isLoaded && !!user && (
+          <li className='inline-block ml-2'>
+            <TransitionLink href="/user/collection">My Collection</TransitionLink>
+          </li>
+        )}
       </ul>
       <div className="w-auto">
         {!!isLoaded && !!user && <UserButton />}
